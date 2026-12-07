@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hashPassword, verifyPassword, generateToken, verifyToken } from "../lib/auth";
+import jwt from "jsonwebtoken";
+import {
+  hashPassword,
+  verifyPassword,
+  generateToken,
+  verifyToken,
+  safeUserSelect,
+} from "../lib/auth";
 import { Role } from "../types";
 
 test("Auth: Password hashing & verification", async () => {
@@ -39,4 +46,27 @@ test("Auth: JWT token generation & verification", (t) => {
 
   // Invalid token check
   assert.equal(verifyToken("invalid.token.here"), null);
+
+  // Expired token check
+  const expiredToken = jwt.sign(
+    { sub: "usr_test123", userId: "usr_test123", role: Role.USER },
+    process.env.JWT_SECRET,
+    { expiresIn: -10 }
+  );
+  assert.equal(verifyToken(expiredToken), null);
+
+  // Token signed with wrong secret check
+  const wrongSecretToken = jwt.sign(
+    { sub: "usr_test123", userId: "usr_test123", role: Role.USER },
+    "completely-different-secret",
+    { expiresIn: "1h" }
+  );
+  assert.equal(verifyToken(wrongSecretToken), null);
+});
+
+test("Auth: safeUserSelect never includes password", () => {
+  assert.equal("password" in safeUserSelect, false);
+  assert.equal(safeUserSelect.id, true);
+  assert.equal(safeUserSelect.email, true);
+  assert.equal(safeUserSelect.role, true);
 });

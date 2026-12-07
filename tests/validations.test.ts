@@ -1,8 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { loginSchema, registerSchema } from "../lib/validations/auth";
-import { createUserSchema, updateUserSchema, userQuerySchema } from "../lib/validations/user";
-import { createTeamSchema } from "../lib/validations/team";
+import {
+  createUserSchema,
+  updateUserSchema,
+  userQuerySchema,
+  changeRoleSchema,
+  changeTeamSchema,
+} from "../lib/validations/user";
+import {
+  createTeamSchema,
+  updateTeamSchema,
+  addTeamMemberSchema,
+} from "../lib/validations/team";
 import { Role } from "../types";
 
 test("Validation: loginSchema", () => {
@@ -122,4 +132,28 @@ test("Validation: createTeamSchema", () => {
     }).success,
     false
   );
+});
+
+test("Validation: registerSchema normalization & team/role/team-change schemas", () => {
+  const reg = registerSchema.parse({
+    name: "  Jane Doe  ",
+    email: "  JANE@Example.COM ",
+    password: "ValidPassword1",
+    teamCode: " eng ",
+  });
+  assert.equal(reg.name, "Jane Doe");
+  assert.equal(reg.email, "jane@example.com");
+
+  assert.equal(
+    updateUserSchema.safeParse({ password: "short" }).success,
+    false
+  );
+  assert.equal(changeRoleSchema.safeParse({ role: Role.MANAGER }).success, true);
+  assert.equal(changeRoleSchema.safeParse({ role: "SUPERADMIN" }).success, false);
+  assert.equal(changeTeamSchema.safeParse({ teamId: null }).success, true);
+  assert.equal(changeTeamSchema.safeParse({ teamId: "team-eng" }).success, true);
+  assert.equal(updateTeamSchema.safeParse({ name: "Core Engineering" }).success, true);
+  assert.equal(updateTeamSchema.safeParse({ name: "A" }).success, false);
+  assert.equal(addTeamMemberSchema.safeParse({ userId: "usr-1" }).success, true);
+  assert.equal(addTeamMemberSchema.safeParse({ userId: "" }).success, false);
 });

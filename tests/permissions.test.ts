@@ -121,3 +121,90 @@ test("Role Hierarchy Helper", () => {
   assert.equal(hasMinimumRole(Role.USER, Role.MANAGER), false);
   assert.equal(hasMinimumRole(Role.GUEST, Role.USER), false);
 });
+
+test("Permission Matrix: Hardened manager, password, team-change, and view rules", () => {
+  const admin = { id: "adm-1", role: Role.ADMIN, teamId: "team-eng" };
+  const manager = { id: "mgr-1", role: Role.MANAGER, teamId: "team-eng" };
+  const teamlessManager = { id: "mgr-none", role: Role.MANAGER, teamId: null };
+  const user = { id: "usr-1", role: Role.USER, teamId: "team-eng" };
+  const teamlessUser = { id: "usr-none", role: Role.USER, teamId: null };
+  const guest = { id: "gst-1", role: Role.GUEST, teamId: null };
+
+  // Global view_all flags
+  assert.equal(can(admin, "users:view_all"), true);
+  assert.equal(can(admin, "teams:view_all"), true);
+  assert.equal(can(manager, "users:view_all"), false);
+  assert.equal(can(manager, "teams:view_all"), false);
+
+  // users:view with isSelf and null teamId
+  assert.equal(can(teamlessUser, "users:view", { targetUserId: "usr-none", targetUserTeamId: null }), true);
+  assert.equal(can(teamlessUser, "users:view", { targetUserId: "other-none", targetUserTeamId: null }), false);
+  assert.equal(can(guest, "users:view", { targetUserId: "gst-1", targetUserTeamId: null }), false);
+
+  // Manager cannot edit ADMIN or another MANAGER even in own team; teamless manager cannot edit others
+  assert.equal(
+    can(manager, "users:edit", { targetUserId: "adm-1", targetUserRole: Role.ADMIN, targetUserTeamId: "team-eng" }),
+    false
+  );
+  assert.equal(
+    can(manager, "users:edit", { targetUserId: "mgr-2", targetUserRole: Role.MANAGER, targetUserTeamId: "team-eng" }),
+    false
+  );
+  assert.equal(
+    can(teamlessManager, "users:edit", { targetUserId: "usr-1", targetUserRole: Role.USER, targetUserTeamId: "team-eng" }),
+    false
+  );
+  assert.equal(can(teamlessManager, "users:edit", { targetUserId: "mgr-none" }), true);
+
+  // Only self or ADMIN can change password
+  assert.equal(can(admin, "users:change_password", { targetUserId: "usr-1" }), true);
+  assert.equal(can(user, "users:change_password", { targetUserId: "usr-1" }), true);
+  assert.equal(can(manager, "users:change_password", { targetUserId: "mgr-1" }), true);
+  assert.equal(
+    can(manager, "users:change_password", { targetUserId: "usr-1", targetUserTeamId: "team-eng" }),
+    false
+  );
+  assert.equal(can(guest, "users:change_password", { targetUserId: "gst-1", isSelf: true }), false);
+
+  // Teamless manager gets no team management rights
+  assert.equal(can(teamlessManager, "teams:edit", { targetTeamId: "team-eng" }), false);
+  assert.equal(can(teamlessManager, "teams:manage_members", { targetTeamId: "team-eng" }), false);
+
+  // Manager team-change rules
+  assert.equal(
+    can(manager, "users:change_team", {
+      targetUserId: "usr-free",
+      targetUserRole: Role.USER,
+      targetUserTeamId: null,
+      destinationTeamId: "team-eng",
+    }),
+    true
+  );
+  assert.equal(
+    can(manager, "users:change_team", {
+      targetUserId: "usr-1",
+      targetUserRole: Role.USER,
+      targetUserTeamId: "team-eng",
+      destinationTeamId: null,
+    }),
+    true
+  );
+  assert.equal(
+    can(manager, "users:change_team", {
+      targetUserId: "usr-dsn",
+      targetUserRole: Role.USER,
+      targetUserTeamId: "team-dsn",
+      destinationTeamId: "team-eng",
+    }),
+    false
+  );
+  assert.equal(
+    can(manager, "users:change_team", {
+      targetUserId: "adm-1",
+      targetUserRole: Role.ADMIN,
+      targetUserTeamId: null,
+      destinationTeamId: "team-eng",
+    }),
+    false
+  );
+});
