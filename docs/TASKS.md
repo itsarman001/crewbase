@@ -44,11 +44,11 @@ Use the Stitch MCP for designs and the shadcn MCP for components.
 - [x] 2.11 Seed script (one Admin, sample teams/users)
 
 ## Phase 3: Testing and polish
-- [ ] 3.1 Unit tests: permissions, auth helpers, validation schemas
-- [ ] 3.2 API tests: auth flow, each role against each endpoint (401/403/200)
+- [x] 3.1 Unit tests: permissions, auth helpers, validation schemas
+- [x] 3.2 API tests: auth flow, each role against each endpoint (401/403/200)
 - [ ] 3.3 Manual role walkthrough (Admin, Manager, User, Guest)
-- [ ] 3.4 README: setup (Docker, env, migrate, seed), scripts, architecture links
-- [ ] 3.5 Security review: cookie flags, no password leakage, rate-limit login (optional)
+- [x] 3.4 README: setup (Docker, env, migrate, seed), scripts, architecture links
+- [x] 3.5 Security review: cookie flags, no password leakage, rate-limit login (optional)
 
 ## Follow-ups / notes
 - **Phase 2 "TODO: wire up" inventory**:
@@ -64,3 +64,9 @@ Use the Stitch MCP for designs and the shadcn MCP for components.
   - `components/teams/team-roster-dialog.tsx` → Wire member unassignment / reassignment actions to backend.
   - `app/(dashboard)/profile/page.tsx` → Wire profile updates and password change to `PATCH /api/user/me`.
   - Auth protection: Implement `proxy.ts` (Next.js 16) for token presence checks, redirecting unauthenticated users to `/login`.
+- **RBAC hardening & security review (`fix/rbac-hardening`)**:
+  - Centralised manager, team-transfer, and password-change guards in `lib/permissions.ts` (`can()`) and removed inline service role checks.
+  - Removed hardcoded `JWT_SECRET` fallback in `lib/auth.ts` and `"Password@123"` fallback in `createUser`.
+  - Updated `proxy.ts` to verify JWT signatures/expiration and clear invalid cookies to prevent redirect loops.
+  - Centralised cookie flags (`getAuthCookieOptions`) and added in-memory login rate limiting (`lib/rate-limit.ts`).
+  - Note: Next.js `16.4.2` security upgrade advisory flagged by `next build` was deferred per user instruction.

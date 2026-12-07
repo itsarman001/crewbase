@@ -31,8 +31,8 @@ It started from an existing reference project. From there I made my own choices 
 
 **Authorisation (RBAC)**
 - Four roles: Admin, Manager, User, Guest
-- Middleware verifies the JWT and the caller's role before protected routes run
-- Reusable permission-check helper
+- Central `can()` permission helper in `lib/permissions.ts` shared across services, API routes, and UI
+- Next.js 16 `proxy.ts` verifies the JWT cookie for fast redirects while route handlers and services enforce full DB-backed authorization
 
 **Team and user management**
 - Users, teams, and roles endpoints
@@ -41,7 +41,7 @@ It started from an existing reference project. From there I made my own choices 
 **Frontend**
 - Role-based dashboard that shows each role only what it can access
 - Auth context for client-side session state
-- Forms powered by server actions and `useActionState`
+- Client forms validated with shared Zod schemas (`lib/validations/`)
 - UI built with shadcn/ui, designed in Google Stitch
 
 ---
@@ -80,7 +80,7 @@ It started from an existing reference project. From there I made my own choices 
 | Teams | Create teams, list teams, manage membership |
 | Access | Assign roles, add or remove team members |
 
-Protected routes pass through middleware that verifies the JWT and checks the caller's role before the handler runs.
+Protected routes pass through `proxy.ts` for fast JWT cookie checks and redirects; full session loading and RBAC authorization are enforced in API route handlers and services.
 
 ---
 
@@ -98,20 +98,23 @@ Protected routes pass through middleware that verifies the JWT and checks the ca
 git clone https://github.com/itsarman001/crewbase.git
 cd crewbase
 
-# 2. Install dependencies
+# 2. Install dependencies (pnpm only)
 pnpm install
 
 # 3. Configure environment
 cp .env.example .env
-# then edit .env (see below)
+# Edit .env and set a strong JWT_SECRET and matching Postgres credentials
 
-# 4. Start PostgreSQL
+# 4. Start PostgreSQL (Docker)
 docker compose up -d
 
 # 5. Apply migrations and generate the Prisma client
 pnpm prisma migrate dev
 
-# 6. Run the app
+# 6. Seed starter teams and users
+pnpm db:seed
+
+# 7. Run the dev server
 pnpm dev
 ```
 
@@ -121,8 +124,38 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Variable | Description |
 |---|---|
-| `DATABASE_URL` | PostgreSQL connection string, e.g. `postgresql://user:password@localhost:5432/crewbase` |
-| `JWT_SECRET` | Secret used to sign tokens. Use a long random string. |
+| `POSTGRES_USER` | PostgreSQL username used by `docker-compose.yml` |
+| `POSTGRES_PASSWORD` | PostgreSQL password used by `docker-compose.yml` |
+| `POSTGRES_DB` | PostgreSQL database name (`crewbase`) |
+| `DATABASE_URL` | PostgreSQL connection string matching the credentials above |
+| `JWT_SECRET` | Required secret used to sign and verify JWTs (app fails if missing) |
+| `JWT_EXPIRES_IN` | Token lifetime (defaults to `7d`) |
+
+### Scripts
+
+| Script | Purpose |
+|---|---|
+| `pnpm dev` | Start Next.js development server |
+| `pnpm build` | Build production bundle and run TypeScript check |
+| `pnpm start` | Start production server |
+| `pnpm lint` | Run ESLint |
+| `pnpm test` | Run unit, proxy, and API tests (`tsx --test tests/**/*.test.ts`) |
+| `pnpm db:generate` | Generate Prisma client |
+| `pnpm db:migrate` | Run `prisma migrate dev` |
+| `pnpm db:push` | Push schema without creating a migration |
+| `pnpm db:seed` | Seed sample teams and users (`prisma/seed.ts`) |
+| `pnpm db:studio` | Open Prisma Studio |
+
+---
+
+## Documentation & Architecture
+
+- [Product Requirements (PRD)](./docs/PRD.md) — product goals and user stories
+- [Specification](./docs/SPEC.md) — data model, validation rules, permission matrix, route access
+- [Architecture](./docs/ARCHITECTURE.md) — layering (`app` → `services` → `prisma`), folder layout, request flow
+- [API Reference](./docs/API.md) — endpoint contracts and error codes
+- [Design System](./docs/DESIGN.md) — Stitch screen inventory and UI tokens
+- [Tasks](./docs/TASKS.md) — delivery phases and checklist
 
 ---
 
@@ -130,14 +163,16 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```
 crewbase/
-├── prisma/            # Schema and migrations
-├── src/
-│   ├── app/           # App Router pages, layouts, and API route handlers
-│   ├── components/    # UI components (shadcn/ui and app-specific)
-│   ├── lib/           # Auth helpers: hashing, tokens, permission checks
-│   └── ...
-├── docker-compose.yml # Local PostgreSQL
-└── ...
+├── app/               # App Router pages, layouts, and API route handlers
+├── components/        # UI components (shadcn/ui and feature views)
+├── docs/              # PRD, SPEC, ARCHITECTURE, API, DESIGN, TASKS
+├── lib/               # Auth helpers, permissions (can()), Prisma singleton, rate limiter, Zod schemas
+├── prisma/            # Schema, migrations, and seed script
+├── services/          # Business logic and database queries
+├── tests/             # Unit, proxy, RBAC hardening, and API tests
+├── types/             # Shared TypeScript interfaces and Role enum
+├── proxy.ts           # Next.js 16 JWT cookie check and route redirects
+└── docker-compose.yml # Local PostgreSQL 17
 ```
 
 ---
@@ -160,7 +195,7 @@ crewbase/
 - [x] JWT and role middleware
 - [x] Users, teams, and roles endpoints
 - [x] shadcn/ui frontend with role-based dashboard
-- [ ] Automated tests
+- [x] Automated tests (unit, proxy, RBAC hardening, and API authorization matrix)
 - [ ] Deployment
 
 ---
