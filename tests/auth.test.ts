@@ -12,7 +12,17 @@ test("Auth: Password hashing & verification", async () => {
   assert.equal(await verifyPassword("wrongpassword", hash), false);
 });
 
-test("Auth: JWT token generation & verification", () => {
+test("Auth: JWT token generation & verification", (t) => {
+  const previousSecret = process.env.JWT_SECRET;
+  process.env.JWT_SECRET = previousSecret || "test-jwt-secret-for-unit-tests";
+  t.after(() => {
+    if (previousSecret === undefined) {
+      delete process.env.JWT_SECRET;
+    } else {
+      process.env.JWT_SECRET = previousSecret;
+    }
+  });
+
   const token = generateToken({
     userId: "usr_test123",
     role: Role.MANAGER,

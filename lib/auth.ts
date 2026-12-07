@@ -4,8 +4,17 @@ import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { Role, User } from "@/types";
 
-const JWT_SECRET = process.env.JWT_SECRET ?? "fallback-crewbase-secret-dev-mode";
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN ?? "7d";
+
+function getJwtSecret(): string {
+  const secret = process.env.JWT_SECRET?.trim();
+  if (!secret) {
+    throw new Error(
+      "Missing required environment variable: JWT_SECRET must be set to sign or verify authentication tokens.",
+    );
+  }
+  return secret;
+}
 
 export const AUTH_COOKIE_NAME = "token";
 
@@ -56,14 +65,15 @@ export function generateToken(payload: { userId: string; role: Role }): string {
       userId: payload.userId,
       role: payload.role,
     },
-    JWT_SECRET,
+    getJwtSecret(),
     { expiresIn: JWT_EXPIRES_IN as jwt.SignOptions["expiresIn"] },
   );
 }
 
 export function verifyToken(token: string): JwtPayload | null {
+  const secret = getJwtSecret();
   try {
-    return jwt.verify(token, JWT_SECRET) as JwtPayload;
+    return jwt.verify(token, secret) as JwtPayload;
   } catch {
     return null;
   }
