@@ -2,7 +2,12 @@ import { prisma } from "@/lib/prisma";
 import { safeUserSelect, hashPassword } from "@/lib/auth";
 import { can } from "@/lib/permissions";
 import { Role, User } from "@/types";
-import { CreateUserInput, UpdateUserInput, UserQueryInput } from "@/lib/validations/user";
+import {
+  CreateUserInput,
+  UpdateUserInput,
+  UserQueryInput,
+  createUserSchema,
+} from "@/lib/validations/user";
 import { Prisma } from "@prisma/client";
 
 export class UserServiceError extends Error {
@@ -106,6 +111,15 @@ export async function createUser(actor: User, input: CreateUserInput): Promise<U
     throw new UserServiceError("Only administrators can create users", "FORBIDDEN", 403);
   }
 
+  const passwordCheck = createUserSchema.shape.password.safeParse(input.password);
+  if (!passwordCheck.success) {
+    throw new UserServiceError(
+      passwordCheck.error.issues[0]?.message ?? "Password is required",
+      "VALIDATION_ERROR",
+      400
+    );
+  }
+
   const existing = await prisma.user.findUnique({
     where: { email: input.email },
   });
@@ -123,8 +137,7 @@ export async function createUser(actor: User, input: CreateUserInput): Promise<U
     }
   }
 
-  const plainPassword = input.password ?? "Password@123";
-  const hashedPassword = await hashPassword(plainPassword);
+  const hashedPassword = await hashPassword(passwordCheck.data);
 
   const newUser = await prisma.user.create({
     data: {

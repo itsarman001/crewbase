@@ -13,7 +13,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { User, Role, Team } from "@/types";
-import { Loader2, Mail, User as UserIcon } from "lucide-react";
+import { createUserSchema } from "@/lib/validations/user";
+import { Loader2, Lock, Mail, User as UserIcon } from "lucide-react";
 import { toast } from "sonner";
 
 interface InviteUserDialogProps {
@@ -31,14 +32,25 @@ export function InviteUserDialog({
 }: InviteUserDialogProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [role, setRole] = useState<Role>(Role.USER);
   const [teamId, setTeamId] = useState<string>("none");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name || !email) {
-      toast.error("Please fill in all required fields.");
+    const validation = createUserSchema.safeParse({
+      name: name.trim(),
+      email: email.trim(),
+      password,
+      role,
+      teamId: teamId === "none" ? null : teamId,
+    });
+
+    if (!validation.success) {
+      toast.error("Invalid member details", {
+        description: validation.error.issues[0]?.message ?? "Please fill in all required fields.",
+      });
       return;
     }
 
@@ -47,12 +59,7 @@ export function InviteUserDialog({
       const res = await fetch("/api/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          role,
-          teamId: teamId === "none" ? null : teamId,
-        }),
+        body: JSON.stringify(validation.data),
       });
 
       const json = await res.json();
@@ -69,12 +76,13 @@ export function InviteUserDialog({
       onUserInvited?.(createdUser);
 
       toast.success("Seat provisioned successfully", {
-        description: `Created account for ${name} (${role}). Default password is Password@123`,
+        description: `Created account for ${name} (${role}).`,
       });
 
       // Reset form
       setName("");
       setEmail("");
+      setPassword("");
       setRole(Role.USER);
       setTeamId("none");
       onOpenChange(false);
@@ -130,6 +138,25 @@ export function InviteUserDialog({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
+                className="h-9 pl-9 text-xs"
+              />
+            </div>
+          </div>
+
+          {/* Initial Password */}
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-foreground">
+              Initial Password <span className="text-destructive">*</span>
+            </label>
+            <div className="relative">
+              <Lock className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
+              <Input
+                type="password"
+                placeholder="Min 8 chars, at least 1 letter & 1 number"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                minLength={8}
                 className="h-9 pl-9 text-xs"
               />
             </div>

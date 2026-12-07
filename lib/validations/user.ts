@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { Role } from "@/types";
 
+const passwordSchema = z
+  .string()
+  .min(8, { message: "Password must be at least 8 characters" })
+  .regex(/[a-zA-Z]/, { message: "Password must contain at least 1 letter" })
+  .regex(/[0-9]/, { message: "Password must contain at least 1 number" });
+
 export const createUserSchema = z.object({
   name: z
     .string()
@@ -12,12 +18,7 @@ export const createUserSchema = z.object({
     .trim()
     .toLowerCase()
     .email({ message: "Invalid email address" }),
-  password: z
-    .string()
-    .min(8, { message: "Password must be at least 8 characters" })
-    .regex(/[a-zA-Z]/, { message: "Password must contain at least 1 letter" })
-    .regex(/[0-9]/, { message: "Password must contain at least 1 number" })
-    .optional(),
+  password: passwordSchema,
   role: z.nativeEnum(Role).default(Role.USER),
   teamId: z.string().trim().nullable().optional(),
 });
@@ -29,12 +30,7 @@ export const updateUserSchema = z.object({
     .min(2, { message: "Name must be at least 2 characters" })
     .max(60, { message: "Name must be at most 60 characters" })
     .optional(),
-  password: z
-    .string()
-    .min(8, { message: "Password must be at least 8 characters" })
-    .regex(/[a-zA-Z]/, { message: "Password must contain at least 1 letter" })
-    .regex(/[0-9]/, { message: "Password must contain at least 1 number" })
-    .optional(),
+  password: passwordSchema.optional(),
   teamId: z.string().trim().nullable().optional(),
 });
 

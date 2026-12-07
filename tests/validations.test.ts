@@ -69,9 +69,19 @@ test("Validation: createUserSchema and userQuerySchema", () => {
     createUserSchema.safeParse({
       name: "Alice",
       email: "alice@company.com",
+      password: "SecurePassword123",
       role: Role.MANAGER,
     }).success,
     true
+  );
+
+  assert.equal(
+    createUserSchema.safeParse({
+      name: "Alice",
+      email: "alice@company.com",
+      role: Role.MANAGER,
+    }).success,
+    false
   );
 
   assert.equal(
