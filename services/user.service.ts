@@ -122,6 +122,7 @@ export async function createUser(actor: User, input: CreateUserInput): Promise<U
 
   const existing = await prisma.user.findUnique({
     where: { email: input.email },
+    select: { id: true },
   });
 
   if (existing) {

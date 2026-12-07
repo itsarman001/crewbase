@@ -20,6 +20,7 @@ export async function registerUser(input: RegisterInput): Promise<{
 }> {
   const existingUser = await prisma.user.findUnique({
     where: { email: input.email },
+    select: { id: true },
   });
 
   if (existingUser) {

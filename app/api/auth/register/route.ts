@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { registerSchema } from "@/lib/validations/auth";
 import { registerUser, AuthError } from "@/services/auth.service";
 import { apiSuccess, apiError, handleZodError } from "@/lib/api-response";
-import { AUTH_COOKIE_NAME } from "@/lib/auth";
+import { AUTH_COOKIE_NAME, getAuthCookieOptions } from "@/lib/auth";
 
 
 export async function POST(request: NextRequest) {
@@ -22,13 +22,7 @@ export async function POST(request: NextRequest) {
     const { user, token } = await registerUser(validation.data);
 
     const response = apiSuccess({ user }, 201);
-    response.cookies.set(AUTH_COOKIE_NAME, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 7,
-    });
+    response.cookies.set(AUTH_COOKIE_NAME, token, getAuthCookieOptions());
 
     return response;
   } catch (error) {

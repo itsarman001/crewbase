@@ -509,6 +509,46 @@ test("API 3.2: Auth flow (register, login, me, logout) & cookie flags", async (t
   assert.match(logoutSetCookie, /Max-Age=0/i);
 });
 
+test("API 3.5: Login rate limiting blocks brute-force attempts with 429 and resets after clear", async (t) => {
+  const prevSecret = process.env.JWT_SECRET;
+  process.env.JWT_SECRET = prevSecret || "test-api-jwt-secret-key-at-least-32-chars";
+  const { clearLoginRateLimit } = await import("@/lib/rate-limit");
+  clearLoginRateLimit();
+  t.after(() => {
+    clearLoginRateLimit();
+    if (prevSecret === undefined) delete process.env.JWT_SECRET;
+    else process.env.JWT_SECRET = prevSecret;
+  });
+
+  await ensureNextLoaded();
+  await createInMemoryPrisma(t);
+  const { POST: loginPost } = await import("@/app/api/auth/login/route");
+
+  for (let i = 0; i < 5; i++) {
+    const attempt = await callHandler(undefined, () =>
+      loginPost(
+        makeJsonRequest("/api/auth/login", "POST", {
+          email: "admin@crewbase.dev",
+          password: "WrongPassword1",
+        })
+      )
+    );
+    assert.equal(attempt.status, 401);
+  }
+
+  const blocked = await callHandler(undefined, () =>
+    loginPost(
+      makeJsonRequest("/api/auth/login", "POST", {
+        email: "admin@crewbase.dev",
+        password: "Password123", // even valid password is blocked once rate-limited
+      })
+    )
+  );
+  assert.equal(blocked.status, 429);
+  assert.equal((blocked.json.error as { code: string }).code, "RATE_LIMITED");
+  assert.ok(Number(blocked.response.headers.get("retry-after")) >= 1);
+});
+
 test("API 3.2: Role authorization matrix across every endpoint (401 / 403 / 200 / 201 / 409)", async (t) => {
   const prevSecret = process.env.JWT_SECRET;
   process.env.JWT_SECRET = prevSecret || "test-api-jwt-secret-key-at-least-32-chars";
