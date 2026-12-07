@@ -1,14 +1,30 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { AUTH_COOKIE_NAME } from "@/lib/auth";
+import { AUTH_COOKIE_NAME, getAuthCookieOptions, verifyToken } from "@/lib/auth";
 
 const PUBLIC_ROUTES = ["/login", "/register"];
 const PROTECTED_PREFIXES = ["/dashboard", "/users", "/teams", "/roles", "/profile", "/system-states"];
 
+function clearAuthCookieIfNeeded(response: NextResponse, shouldClear: boolean): NextResponse {
+  if (shouldClear) {
+    response.cookies.set(AUTH_COOKIE_NAME, "", getAuthCookieOptions(0));
+  }
+  return response;
+}
+
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
   const token = request.cookies.get(AUTH_COOKIE_NAME)?.value;
-  const isAuthenticated = Boolean(token);
+  const payload = token ? verifyToken(token) : null;
+  const isAuthenticated = Boolean(payload?.sub ?? payload?.userId);
+  const hasInvalidToken = Boolean(token) && !isAuthenticated;
+  const isSessionExpiredRedirect =
+    pathname === "/login" && searchParams.get("reason") === "session_expired";
+
+  // Allow /login?reason=session_expired to break stale DB-deleted-user loops and clear cookie
+  if (isSessionExpiredRedirect) {
+    return clearAuthCookieIfNeeded(NextResponse.next(), Boolean(token));
+  }
 
   // If authenticated user tries to access /login or /register, redirect to /dashboard
   if (isAuthenticated && PUBLIC_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))) {
@@ -20,12 +36,15 @@ export function proxy(request: NextRequest) {
     if (isAuthenticated) {
       return NextResponse.redirect(new URL("/dashboard", request.url));
     }
-    return NextResponse.redirect(new URL("/login", request.url));
+    return clearAuthCookieIfNeeded(
+      NextResponse.redirect(new URL("/login", request.url)),
+      hasInvalidToken,
+    );
   }
 
   // If unauthenticated user tries to access protected page routes, redirect to /login
   const isProtectedRoute = PROTECTED_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
 
   if (!isAuthenticated && isProtectedRoute) {
@@ -34,10 +53,10 @@ export function proxy(request: NextRequest) {
     if (pathname !== "/dashboard") {
       loginUrl.searchParams.set("callbackUrl", pathname);
     }
-    return NextResponse.redirect(loginUrl);
+    return clearAuthCookieIfNeeded(NextResponse.redirect(loginUrl), hasInvalidToken);
   }
 
-  return NextResponse.next();
+  return clearAuthCookieIfNeeded(NextResponse.next(), hasInvalidToken);
 }
 
 export const config = {

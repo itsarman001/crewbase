@@ -9,7 +9,7 @@ import { redirect } from "next/navigation";
 export default async function DashboardPage() {
   const session = await getSession();
   if (!session) {
-    redirect("/login");
+    redirect("/login?reason=session_expired");
   }
 
   const [totalUsers, totalTeams, adminCount, roleGroups, recentUsersList] = await Promise.all([

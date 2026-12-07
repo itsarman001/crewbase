@@ -10,7 +10,7 @@ import { redirect } from "next/navigation";
 export default async function RolesPage() {
   const session = await getSession();
   if (!session) {
-    redirect("/login");
+    redirect("/login?reason=session_expired");
   }
 
   if (!canAccessRoute(session.user.role, "/roles")) {
