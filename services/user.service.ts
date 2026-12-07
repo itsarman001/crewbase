@@ -25,7 +25,7 @@ export async function listUsers(actor: User, query: Partial<UserQueryInput> = {}
   const where: Prisma.UserWhereInput = {};
 
   // Role scoping
-  if (actor.role === Role.ADMIN) {
+  if (can(actor, "users:view_all")) {
     // Admin can view all
     if (teamId && teamId !== "all") {
       where.teamId = teamId === "unassigned" ? null : teamId;
@@ -88,7 +88,13 @@ export async function getUserById(actor: User, id: string): Promise<User> {
   }
 
   // Scoping check
-  if (actor.role !== Role.ADMIN && actor.id !== id && actor.teamId !== user.teamId) {
+  if (
+    !can(actor, "users:view", {
+      targetUserId: id,
+      targetUserTeamId: user.teamId,
+      isSelf: actor.id === id,
+    })
+  ) {
     throw new UserServiceError("You do not have permission to view this user", "FORBIDDEN", 403);
   }
 
@@ -149,13 +155,14 @@ export async function updateUser(
   }
 
   const isSelf = actor.id === targetId;
-  const isAllowed = can(actor, "users:edit", {
+  const editContext = {
     targetUserId: targetId,
+    targetUserRole: target.role,
     targetUserTeamId: target.teamId,
     isSelf,
-  });
+  };
 
-  if (!isAllowed) {
+  if (!can(actor, "users:edit", editContext)) {
     throw new UserServiceError("You do not have permission to edit this user", "FORBIDDEN", 403);
   }
 
@@ -165,16 +172,31 @@ export async function updateUser(
     dataToUpdate.name = input.name;
   }
 
-  if (input.password) {
+  if (input.password !== undefined) {
+    if (!can(actor, "users:change_password", editContext)) {
+      throw new UserServiceError(
+        "Only the user themselves or an administrator can change a password",
+        "FORBIDDEN",
+        403
+      );
+    }
     dataToUpdate.password = await hashPassword(input.password);
   }
 
-  // Only admin or manager can change team through updateUser
-  if (input.teamId !== undefined && (actor.role === Role.ADMIN || actor.role === Role.MANAGER)) {
-    if (input.teamId) {
-      const team = await prisma.team.findUnique({ where: { id: input.teamId } });
+  if (input.teamId !== undefined) {
+    const destinationTeamId = input.teamId || null;
+    if (
+      !can(actor, "users:change_team", {
+        ...editContext,
+        destinationTeamId,
+      })
+    ) {
+      throw new UserServiceError("You do not have permission to reassign squads", "FORBIDDEN", 403);
+    }
+    if (destinationTeamId) {
+      const team = await prisma.team.findUnique({ where: { id: destinationTeamId } });
       if (!team) throw new UserServiceError("Squad not found", "NOT_FOUND", 404);
-      dataToUpdate.team = { connect: { id: input.teamId } };
+      dataToUpdate.team = { connect: { id: destinationTeamId } };
     } else {
       dataToUpdate.team = { disconnect: true };
     }
@@ -266,22 +288,23 @@ export async function changeUserTeam(
 ): Promise<User> {
   const target = await prisma.user.findUnique({
     where: { id: targetId },
-    select: { id: true, teamId: true },
+    select: { id: true, role: true, teamId: true },
   });
 
   if (!target) {
     throw new UserServiceError("User not found", "NOT_FOUND", 404);
   }
 
-  // Admin can change any team, Manager can change if target or dest is their team
-  if (actor.role !== Role.ADMIN) {
-    if (actor.role !== Role.MANAGER) {
-      throw new UserServiceError("You do not have permission to reassign squads", "FORBIDDEN", 403);
-    }
-    // Manager check: must belong to the manager's team
-    if (target.teamId !== actor.teamId && newTeamId !== actor.teamId) {
-      throw new UserServiceError("Managers can only manage members of their own squad", "FORBIDDEN", 403);
-    }
+  if (
+    !can(actor, "users:change_team", {
+      targetUserId: target.id,
+      targetUserRole: target.role,
+      targetUserTeamId: target.teamId,
+      destinationTeamId: newTeamId,
+      isSelf: actor.id === targetId,
+    })
+  ) {
+    throw new UserServiceError("You do not have permission to reassign squads", "FORBIDDEN", 403);
   }
 
   if (newTeamId) {

@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { safeUserSelect } from "@/lib/auth";
 import { can } from "@/lib/permissions";
-import { Role, Team, User } from "@/types";
+import { Team, User } from "@/types";
 import { CreateTeamInput, UpdateTeamInput } from "@/lib/validations/team";
 
 export class TeamServiceError extends Error {
@@ -20,7 +20,7 @@ export async function listTeams(actor: User) {
     throw new TeamServiceError("You do not have permission to view teams", "FORBIDDEN", 403);
   }
 
-  const where = actor.role === Role.ADMIN ? {} : { id: actor.teamId ?? "none" };
+  const where = can(actor, "teams:view_all") ? {} : { id: actor.teamId ?? "none" };
 
   const teams = await prisma.team.findMany({
     where,
@@ -66,7 +66,7 @@ export async function getTeamById(actor: User, teamId: string): Promise<Team> {
     throw new TeamServiceError("Squad not found", "NOT_FOUND", 404);
   }
 
-  if (actor.role !== Role.ADMIN && actor.teamId !== teamId) {
+  if (!can(actor, "teams:view", { targetTeamId: teamId })) {
     throw new TeamServiceError("You do not have permission to view this squad", "FORBIDDEN", 403);
   }
 
@@ -195,9 +195,28 @@ export async function addTeamMember(
     );
   }
 
-  const user = await prisma.user.findUnique({ where: { id: userId } });
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { id: true, role: true, teamId: true },
+  });
   if (!user) {
     throw new TeamServiceError("User not found", "NOT_FOUND", 404);
+  }
+
+  if (
+    !can(actor, "teams:manage_members", {
+      targetTeamId: teamId,
+      targetUserId: user.id,
+      targetUserRole: user.role,
+      targetUserTeamId: user.teamId,
+      destinationTeamId: teamId,
+    })
+  ) {
+    throw new TeamServiceError(
+      "You do not have permission to add this user to the squad",
+      "FORBIDDEN",
+      403
+    );
   }
 
   const updatedUser = await prisma.user.update({
@@ -227,13 +246,32 @@ export async function removeTeamMember(
     );
   }
 
-  const user = await prisma.user.findUnique({ where: { id: userId } });
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { id: true, role: true, teamId: true },
+  });
   if (!user) {
     throw new TeamServiceError("User not found", "NOT_FOUND", 404);
   }
 
   if (user.teamId !== teamId) {
     throw new TeamServiceError("User is not a member of this squad", "VALIDATION_ERROR", 400);
+  }
+
+  if (
+    !can(actor, "teams:manage_members", {
+      targetTeamId: teamId,
+      targetUserId: user.id,
+      targetUserRole: user.role,
+      targetUserTeamId: user.teamId,
+      destinationTeamId: null,
+    })
+  ) {
+    throw new TeamServiceError(
+      "You do not have permission to remove this user from the squad",
+      "FORBIDDEN",
+      403
+    );
   }
 
   const updatedUser = await prisma.user.update({
