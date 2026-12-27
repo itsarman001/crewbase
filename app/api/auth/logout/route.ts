@@ -1,18 +1,10 @@
-import { NextResponse } from "next/server";
+import { apiSuccess } from "@/lib/api-response";
+import { AUTH_COOKIE_NAME, getAuthCookieOptions } from "@/lib/auth";
+
 
 export async function POST() {
-  const response = NextResponse.json(
-    {
-      message: "User logged out successfully",
-    },
-    { status: 200 },
-  );
-  response.cookies.set("token", "", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 0,
-  });
+  const response = apiSuccess({ message: "User logged out successfully" }, 200);
+  response.cookies.set(AUTH_COOKIE_NAME, "", getAuthCookieOptions(0));
 
   return response;
 }
