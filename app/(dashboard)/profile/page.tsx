@@ -10,7 +10,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/components/auth/auth-provider";
 import {
   Laptop,
-  Smartphone,
+  LogOut,
   Sun,
   Moon,
   Monitor,
@@ -21,7 +21,7 @@ import {
 import { toast } from "sonner";
 
 export default function ProfilePage() {
-  const { user, refreshUser } = useAuth();
+  const { user, refreshUser, logout } = useAuth();
   const [name, setName] = useState<string | null>(null);
   const [theme, setTheme] = useState<"light" | "dark" | "system">("light");
   const [isSaving, setIsSaving] = useState(false);
@@ -151,7 +151,7 @@ export default function ProfilePage() {
       {/* Theme Appearance Selector */}
       <Card className="border border-border bg-card shadow-xs">
         <CardHeader>
-          <CardTitle className="text-base font-semibold">Appearance & Mode</CardTitle>
+          <CardTitle className="text-base font-semibold">Appearance</CardTitle>
           <CardDescription>
             Switch between light, dark, and system color preferences.
           </CardDescription>
@@ -204,9 +204,9 @@ export default function ProfilePage() {
       {/* Active Sessions */}
       <Card className="border border-border bg-card shadow-xs">
         <CardHeader>
-          <CardTitle className="text-base font-semibold">Active Sessions</CardTitle>
+          <CardTitle className="text-base font-semibold">Active sessions</CardTitle>
           <CardDescription>
-            Devices currently authorized with valid JWT access tokens.
+            You are signed in on this device.
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-0 space-y-3">
@@ -216,48 +216,28 @@ export default function ProfilePage() {
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold text-foreground">
-                    Current Web Session
+                    This device
                   </span>
-                  <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <span className="text-xs px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium">
                     Active
                   </span>
                 </div>
                 <span className="text-xs text-muted-foreground">
-                  Session secured with HTTP-Only Cookie • Expires in 7 days
+                  Signed in with a secure cookie. Expires in 7 days.
                 </span>
               </div>
             </div>
             <Button
               variant="outline"
-              size="xs"
-              onClick={() => toast.info("Current session cannot be revoked from self.")}
-              disabled
+              size="sm"
+              onClick={() => void logout()}
+              className="text-destructive hover:text-destructive"
             >
-              Active
+              <LogOut className="size-3.5" />
+              Sign out
             </Button>
           </div>
 
-          <div className="flex items-center justify-between p-3 rounded-lg bg-muted/40 border border-border">
-            <div className="flex items-center gap-3">
-              <Smartphone className="size-5 text-muted-foreground" />
-              <div className="flex flex-col">
-                <span className="text-xs font-semibold text-foreground">
-                  Mobile Companion
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  Last active: 2 hours ago
-                </span>
-              </div>
-            </div>
-            <Button
-              variant="outline"
-              size="xs"
-              onClick={() => toast.success("Terminated mobile companion session.")}
-              className="text-destructive hover:text-destructive"
-            >
-              Revoke
-            </Button>
-          </div>
         </CardContent>
       </Card>
     </div>

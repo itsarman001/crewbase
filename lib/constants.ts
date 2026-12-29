@@ -20,7 +20,7 @@ export const NAV_ITEMS: NavItem[] = [
     allowedRoles: [Role.ADMIN, Role.MANAGER, Role.USER],
   },
   {
-    title: "Roles & RBAC",
+    title: "Roles and permissions",
     href: "/roles",
     icon: "ShieldAlert",
     allowedRoles: [Role.ADMIN],

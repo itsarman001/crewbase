@@ -12,16 +12,14 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { usePathname } from "next/navigation";
-import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
 
 const ROUTE_NAMES: Record<string, string> = {
   "/dashboard": "Dashboard",
-  "/users": "Directory & Users",
+  "/users": "Users",
   "/teams": "Teams",
-  "/roles": "Roles & Access Control",
-  "/profile": "Profile & Security",
-  "/system-states": "System States Preview",
+  "/roles": "Roles and permissions",
+  "/profile": "Profile",
+  "/system-states": "System states",
 };
 
 export function Header() {
@@ -50,16 +48,7 @@ export function Header() {
         </Breadcrumb>
       </div>
 
-      <div className="flex items-center gap-3">
-        <div className="relative hidden md:block w-56 lg:w-64">
-          <Search className="absolute left-2.5 top-2.5 size-3.5 text-muted-foreground" />
-          <Input
-            placeholder="Search roster or teams..."
-            className="h-8 pl-8 text-xs bg-muted/40 border-border"
-          />
-        </div>
-        <UserNav />
-      </div>
+      <UserNav />
     </header>
   );
 }
