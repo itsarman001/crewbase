@@ -16,8 +16,8 @@ export default async function UsersPage() {
   if (!canAccessRoute(session.user.role, "/users")) {
     return (
       <ForbiddenState
-        title="Directory Access Restricted"
-        description="Guest accounts do not have permission to view workspace directory members."
+        title="Access restricted"
+        description="Guest accounts cannot view users."
       />
     );
   }

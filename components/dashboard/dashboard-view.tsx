@@ -153,7 +153,7 @@ export function DashboardView({
     <div className="space-y-6">
       {/* Page Header */}
       <PageHeader
-        title="Workspace Overview"
+        title="Workspace overview"
         description="Members, teams and roles in this workspace"
       >
         <Button variant="outline" size="sm" render={<Link href="/teams" />} className="gap-1.5 h-8">

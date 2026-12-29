@@ -16,8 +16,8 @@ export default async function RolesPage() {
   if (!canAccessRoute(session.user.role, "/roles")) {
     return (
       <ForbiddenState
-        title="RBAC Configuration Restricted"
-        description="Only Workspace Administrators are authorized to inspect or manage role assignments and permission policies."
+        title="Access restricted"
+        description="Only admins can view or change roles and permissions."
       />
     );
   }

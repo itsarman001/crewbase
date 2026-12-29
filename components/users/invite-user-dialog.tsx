@@ -176,7 +176,7 @@ export function InviteUserDialog({
                   Admin — Full control of the workspace
                 </SelectItem>
                 <SelectItem value={Role.MANAGER} className="text-xs">
-                  Manager — Manages their own team's members
+                  Manager — Manages members of their own team
                 </SelectItem>
                 <SelectItem value={Role.USER} className="text-xs">
                   User — Regular member

@@ -347,7 +347,7 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
     <div className="space-y-6">
       <PageHeader
         title="Users"
-        description="Manage workspace members, administrative privileges, and team allocations."
+        description="Members in this workspace and their teams"
       >
         <Button variant="outline" size="sm" onClick={handleExportCSV} className="gap-1.5 h-8">
           <Download className="size-3.5" />
@@ -384,7 +384,7 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by name or email..."
+              placeholder="Search users"
               className="h-8 pl-8 text-xs bg-muted/30 border-border"
             />
           </div>
@@ -468,7 +468,7 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
       <ConfirmDialog
         open={deleteConfirmOpen}
         onOpenChange={setDeleteConfirmOpen}
-        title="Remove Member"
+        title="Remove member"
         description={`Are you sure you want to remove ${userToDelete?.name} from the workspace? All active access tokens will be terminated.`}
         confirmLabel="Remove member"
         destructive
