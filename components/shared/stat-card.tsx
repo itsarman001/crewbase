@@ -41,7 +41,7 @@ export function StatCard({
               {change && (
                 <span
                   className={cn(
-                    "inline-flex items-center gap-0.5 font-medium px-1.5 py-0.5 rounded",
+                    "inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap font-medium px-1.5 py-0.5 rounded",
                     trend === "up" && "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400",
                     trend === "down" && "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400",
                     trend === "neutral" && "bg-muted text-muted-foreground"
@@ -54,7 +54,7 @@ export function StatCard({
                 </span>
               )}
               {description && (
-                <span className="text-muted-foreground truncate">{description}</span>
+                <span className="min-w-0 text-muted-foreground truncate">{description}</span>
               )}
             </div>
           )}

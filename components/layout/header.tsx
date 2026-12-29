@@ -30,7 +30,6 @@ export function Header() {
     <header className="sticky top-0 z-30 flex h-14 w-full shrink-0 items-center justify-between border-b border-border bg-background/95 backdrop-blur-xs px-4 sm:px-6">
       <div className="flex items-center gap-3">
         <SidebarTrigger className="-ml-1 text-muted-foreground hover:text-foreground" />
-        <div className="h-4 w-px bg-border" />
         <Breadcrumb className="hidden sm:block">
           <BreadcrumbList>
             <BreadcrumbItem>

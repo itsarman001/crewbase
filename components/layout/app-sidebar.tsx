@@ -65,7 +65,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   return (
     <Sidebar collapsible="icon" className="border-r border-border bg-sidebar" {...props}>
-      <SidebarHeader className="border-b border-border/70 p-4">
+      <SidebarHeader className="border-b border-border p-4">
         <Link href="/dashboard" className="flex items-center gap-3 group">
           <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground font-semibold">
             <span className="text-base">CB</span>
@@ -144,7 +144,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-border/70 p-3">
+      <SidebarFooter className="border-t border-border p-3">
         <DropdownMenu>
           <DropdownMenuTrigger
             render={

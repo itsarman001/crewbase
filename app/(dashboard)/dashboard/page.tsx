@@ -53,7 +53,7 @@ export default async function DashboardPage() {
       value: `${adminCount} / ${totalUsers}`,
       change: adminCount > 1 ? "Safe threshold" : "Minimum threshold",
       trend: "neutral",
-      description: "Members with the Admin role",
+      description: "Admin members",
     },
     {
       title: "Without a team",
