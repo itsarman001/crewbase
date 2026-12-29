@@ -49,6 +49,7 @@ Use the Stitch MCP for designs and the shadcn MCP for components.
 - [ ] 3.3 Manual role walkthrough (Admin, Manager, User, Guest)
 - [x] 3.4 README: setup (Docker, env, migrate, seed), scripts, architecture links
 - [x] 3.5 Security review: cookie flags, no password leakage, rate-limit login (optional)
+- [x] 3.6 Unslop polish pass: app-wide copy/type/color/motion cleanup on `develop` (plain Team naming, real dashboard stats, sentence-case labels, role-token chart colors, `transition-colors`); no backend/API-shape changes, no push to `main`. See `docs/superpowers/specs/2026-12-29-unslop-design.md`
 
 ## Follow-ups / notes
 - **Phase 2 "TODO: wire up" inventory**:
