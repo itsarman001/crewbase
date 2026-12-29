@@ -40,7 +40,7 @@ export default function SystemStatesPage() {
         <Card className="border border-border bg-card shadow-xs">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-muted">
+              <span className="text-xs font-mono font-semibold px-1.5 py-0.5 rounded bg-muted">
                 HTTP 401
               </span>
               <CardTitle className="text-base font-semibold">Session Expired</CardTitle>
@@ -72,7 +72,7 @@ export default function SystemStatesPage() {
         <Card className="border border-border bg-card shadow-xs">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400">
+              <span className="text-xs font-mono font-semibold px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400">
                 HTTP 403
               </span>
               <CardTitle className="text-base font-semibold">Access Restricted</CardTitle>
@@ -108,7 +108,7 @@ export default function SystemStatesPage() {
         <Card className="border border-border bg-card shadow-xs">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-muted">
+              <span className="text-xs font-mono font-semibold px-1.5 py-0.5 rounded bg-muted">
                 HTTP 404
               </span>
               <CardTitle className="text-base font-semibold">Resource Not Found</CardTitle>
@@ -144,7 +144,7 @@ export default function SystemStatesPage() {
         <Card className="border border-border bg-card shadow-xs">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400">
+              <span className="text-xs font-mono font-semibold px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400">
                 HTTP 500
               </span>
               <CardTitle className="text-base font-semibold">Internal Service Fault</CardTitle>

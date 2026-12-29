@@ -95,7 +95,7 @@ export function RegisterForm() {
       <div className="w-full bg-card rounded-xl border border-border shadow-xs p-6 sm:p-7 flex flex-col gap-4">
         {/* Header */}
         <div className="flex flex-col items-center text-center">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             Create your account
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -186,7 +186,7 @@ export function RegisterForm() {
                 {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
               </button>
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Must contain at least 8 characters with letters & numbers.
             </p>
           </div>
@@ -197,7 +197,7 @@ export function RegisterForm() {
               <label htmlFor="teamCode" className="text-xs font-medium text-foreground">
                 Squad code
               </label>
-              <span className="text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded font-medium">
+              <span className="text-xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded font-medium">
                 Optional
               </span>
             </div>
@@ -209,7 +209,7 @@ export function RegisterForm() {
               placeholder="e.g. ENG or DSN"
               className="h-9 text-sm bg-muted/30 border-border font-mono uppercase"
             />
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Have a squad code? Enter it to join your team automatically.
             </p>
           </div>

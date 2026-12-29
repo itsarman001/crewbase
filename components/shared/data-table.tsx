@@ -102,7 +102,7 @@ export function DataTable<T extends { id?: string | number }>({
                 <TableHead
                   key={index}
                   className={cn(
-                    "h-10 text-xs font-semibold text-muted-foreground uppercase tracking-wider",
+                    "h-10 text-xs font-semibold text-muted-foreground",
                     column.className
                   )}
                 >

@@ -11,7 +11,7 @@ export default function AuthLayout({
       {/* Top Brand Header */}
       <div className="w-full flex justify-center pt-2 sm:pt-4">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="size-8 rounded-lg bg-primary text-primary-foreground font-bold flex items-center justify-center text-sm shadow-xs">
+          <div className="size-8 rounded-lg bg-primary text-primary-foreground font-semibold flex items-center justify-center text-sm">
             CB
           </div>
           <span className="font-semibold text-base tracking-tight text-foreground">

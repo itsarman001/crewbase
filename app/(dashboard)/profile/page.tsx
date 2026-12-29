@@ -99,13 +99,13 @@ export default function ProfilePage() {
         <CardHeader className="pb-4 border-b border-border">
           <div className="flex items-center gap-4">
             <Avatar className="size-14 border border-border">
-              <AvatarFallback className="text-base font-bold bg-primary/10 text-primary">
+              <AvatarFallback className="text-base font-semibold bg-primary/10 text-primary">
                 {initials}
               </AvatarFallback>
             </Avatar>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <CardTitle className="text-lg font-bold">{user.name}</CardTitle>
+                <CardTitle className="text-lg font-semibold">{user.name}</CardTitle>
                 <RoleBadge role={user.role} />
               </div>
               <CardDescription className="text-xs">
@@ -131,7 +131,7 @@ export default function ProfilePage() {
                 disabled
                 className="h-9 text-sm bg-muted/50 cursor-not-allowed"
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Managed by Enterprise Single Sign-On (Okta / SAML).
               </p>
             </div>
@@ -218,11 +218,11 @@ export default function ProfilePage() {
                   <span className="text-xs font-semibold text-foreground">
                     Current Web Session
                   </span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
                     Active
                   </span>
                 </div>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   Session secured with HTTP-Only Cookie • Expires in 7 days
                 </span>
               </div>
@@ -244,7 +244,7 @@ export default function ProfilePage() {
                 <span className="text-xs font-semibold text-foreground">
                   Mobile Companion
                 </span>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   Last active: 2 hours ago
                 </span>
               </div>

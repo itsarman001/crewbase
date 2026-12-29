@@ -116,7 +116,7 @@ export function CreateTeamDialog({
               required
               className="h-9 text-xs font-mono uppercase"
             />
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Unique 2-10 character code used by recruits during registration.
             </p>
           </div>

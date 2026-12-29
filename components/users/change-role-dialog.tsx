@@ -114,7 +114,7 @@ export function ChangeRoleDialog({
             </div>
           </div>
           <div className="flex flex-col items-end gap-1 shrink-0">
-            <span className="text-[10px] text-muted-foreground uppercase font-medium">
+            <span className="text-xs text-muted-foreground font-medium">
               Current
             </span>
             <RoleBadge role={user.role} size="sm" />
@@ -154,7 +154,7 @@ export function ChangeRoleDialog({
                     <span className="text-sm font-semibold text-foreground">
                       {config.label}
                     </span>
-                    <span className="text-[10px] font-mono text-muted-foreground">
+                    <span className="text-xs font-mono text-muted-foreground">
                       Tier {config.level}
                     </span>
                   </div>

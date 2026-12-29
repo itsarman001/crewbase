@@ -155,7 +155,7 @@ export function DashboardView({
       <PageHeader
         title="Workspace Overview"
         badge={
-          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
             Zero-Trust Enforced
           </span>
         }
@@ -340,14 +340,14 @@ export function DashboardView({
                     <span className="text-xs font-semibold text-foreground">
                       {activity.action}
                     </span>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {activity.time}
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-0.5">
                     {activity.detail}
                   </p>
-                  <span className="text-[11px] text-muted-foreground/80 mt-1 block">
+                  <span className="text-xs text-muted-foreground/80 mt-1 block">
                     Triggered by: <span className="font-medium text-foreground/80">{activity.actor}</span>
                   </span>
                 </div>

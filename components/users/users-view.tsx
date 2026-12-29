@@ -199,7 +199,7 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
                   {user.name}
                 </span>
                 {isCurrent && (
-                  <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-primary/10 text-primary">
+                  <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-primary/10 text-primary">
                     You
                   </span>
                 )}

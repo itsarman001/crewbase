@@ -90,7 +90,7 @@ export function RolesView({ roleCounts }: RolesViewProps) {
               <CardContent className="p-4 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <RoleBadge role={role} />
-                  <span className="text-[11px] font-semibold text-muted-foreground uppercase">
+                  <span className="text-xs font-medium text-muted-foreground">
                     Tier {config.level} • {count} active
                   </span>
                 </div>
@@ -136,7 +136,7 @@ export function RolesView({ roleCounts }: RolesViewProps) {
                     <span className="font-medium text-xs text-foreground">
                       {item.permission}
                     </span>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {item.description}
                     </span>
                   </div>

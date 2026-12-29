@@ -119,7 +119,7 @@ export function ChangeTeamDialog({
             </div>
           </div>
           <div className="text-right shrink-0">
-            <span className="text-[10px] text-muted-foreground uppercase font-medium block">
+            <span className="text-xs text-muted-foreground font-medium block">
               Current Squad
             </span>
             <span className="text-xs font-medium text-foreground">
@@ -190,7 +190,7 @@ export function ChangeTeamDialog({
                     <span className="text-sm font-semibold text-foreground">
                       {team.name}
                     </span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
                       {team.code}
                     </span>
                   </div>

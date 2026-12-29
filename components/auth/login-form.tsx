@@ -74,19 +74,11 @@ export function LoginForm() {
 
   return (
     <div className="w-full max-w-[400px] mx-auto flex flex-col items-center">
-      {/* Top Identity Accent */}
-      <div className="mb-4 flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/80 text-foreground/80 border border-border/80 shadow-2xs">
-        <span className="size-2 rounded-full bg-primary animate-pulse" />
-        <span className="text-[11px] uppercase tracking-wider font-semibold text-primary">
-          Identity Gateway • SSO Enforced
-        </span>
-      </div>
-
       {/* Login Card */}
       <div className="w-full bg-card rounded-xl border border-border shadow-xs p-6 sm:p-7 flex flex-col relative overflow-hidden">
         {/* Card Header */}
         <div className="text-center mb-5">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             Welcome back
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -196,7 +188,7 @@ export function LoginForm() {
                 Remember me for 30 days
               </label>
             </div>
-            <span className="text-[10px] text-muted-foreground px-1.5 py-0.5 rounded bg-muted font-medium flex items-center gap-1">
+            <span className="text-xs text-muted-foreground px-1.5 py-0.5 rounded bg-muted font-medium flex items-center gap-1">
               <ShieldCheck className="size-3 text-primary" />
               2FA Ready
             </span>
@@ -225,7 +217,7 @@ export function LoginForm() {
             <div className="w-full border-t border-border" />
           </div>
           <div className="relative flex justify-center">
-            <span className="bg-card px-2 text-[11px] text-muted-foreground uppercase tracking-wider">
+            <span className="bg-card px-2 text-xs text-muted-foreground">
               Or continue with
             </span>
           </div>

@@ -111,7 +111,7 @@ export function TeamRosterDialog({
             <DialogTitle className="text-lg font-semibold tracking-tight">
               {team.name}
             </DialogTitle>
-            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-muted text-muted-foreground font-mono">
+            <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-muted text-muted-foreground font-mono">
               {team.code}
             </span>
           </div>
@@ -192,7 +192,7 @@ export function TeamRosterDialog({
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <Avatar className="size-7 border border-border shrink-0">
-                        <AvatarFallback className="text-[10px] font-semibold bg-muted">
+                        <AvatarFallback className="text-xs font-semibold bg-muted">
                           {inits}
                         </AvatarFallback>
                       </Avatar>
@@ -200,7 +200,7 @@ export function TeamRosterDialog({
                         <span className="text-xs font-semibold text-foreground truncate">
                           {member.name}
                         </span>
-                        <span className="text-[11px] text-muted-foreground truncate">
+                        <span className="text-xs text-muted-foreground truncate">
                           {member.email}
                         </span>
                       </div>

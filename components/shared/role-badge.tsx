@@ -17,14 +17,14 @@ export function RoleBadge({ role, size = "default", className, ...props }: RoleB
   return (
     <span
       className={cn(
-        "inline-flex items-center font-medium rounded tracking-tight transition-colors select-none",
-        size === "sm" ? "px-1.5 py-0.5 text-[11px] leading-tight" : "px-2 py-0.5 text-xs leading-none",
+        "inline-flex items-center font-medium rounded transition-colors select-none",
+        size === "sm" ? "px-1.5 py-0.5 text-xs leading-tight" : "px-2 py-0.5 text-xs leading-none",
         config.badgeClass,
         className
       )}
       {...props}
     >
-      {config.label.toUpperCase()}
+      {config.label}
     </span>
   );
 }

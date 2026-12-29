@@ -26,10 +26,10 @@ export default function ErrorPage({
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold tracking-wider uppercase text-rose-600">
+            <span className="text-xs font-semibold text-rose-600">
               Error 500
             </span>
-            <h1 className="text-xl font-bold tracking-tight text-foreground">
+            <h1 className="text-xl font-semibold tracking-tight text-foreground">
               Internal Service Fault
             </h1>
             <p className="text-sm text-muted-foreground">

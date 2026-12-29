@@ -14,7 +14,7 @@ export function ForbiddenState({
       <div className="size-16 rounded-full bg-destructive/10 text-destructive flex items-center justify-center mb-4">
         <ShieldAlert className="size-8" />
       </div>
-      <h2 className="text-xl font-bold tracking-tight text-foreground">{title}</h2>
+      <h2 className="text-xl font-semibold tracking-tight text-foreground">{title}</h2>
       <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
         {description}
       </p>

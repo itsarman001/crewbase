@@ -13,10 +13,10 @@ export default function NotFound() {
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold tracking-wider uppercase text-primary">
+            <span className="text-xs font-semibold text-primary">
               Error 404
             </span>
-            <h1 className="text-xl font-bold tracking-tight text-foreground">
+            <h1 className="text-xl font-semibold tracking-tight text-foreground">
               Page Not Found
             </h1>
             <p className="text-sm text-muted-foreground">

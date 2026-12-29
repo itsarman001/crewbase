@@ -90,7 +90,7 @@ export function TeamsView({ initialTeams, initialUsers }: TeamsViewProps) {
       <PageHeader
         title="Teams & Squads"
         badge={
-          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
             {teams.length} Active Squads
           </span>
         }

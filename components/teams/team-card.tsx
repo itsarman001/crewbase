@@ -71,7 +71,7 @@ export function TeamCard({ team, members = [], onManageRoster }: TeamCardProps) 
               </div>
             </div>
             {team.department && (
-              <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-[10px] font-medium shrink-0">
+              <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-xs font-medium shrink-0">
                 {team.department}
               </span>
             )}
@@ -88,7 +88,7 @@ export function TeamCard({ team, members = [], onManageRoster }: TeamCardProps) 
               type="button"
               onClick={handleCopyCode}
               title="Click to copy team code"
-              className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-muted/70 hover:bg-muted font-mono text-[11px] font-semibold text-foreground border border-border/80 transition-colors"
+              className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-muted/70 hover:bg-muted font-mono text-xs font-semibold text-foreground border border-border/80 transition-colors"
             >
               <Hash className="size-3 text-muted-foreground" />
               <span>{team.code}</span>
@@ -117,14 +117,14 @@ export function TeamCard({ team, members = [], onManageRoster }: TeamCardProps) 
                 .toUpperCase();
               return (
                 <Avatar key={m.id} className="size-6 border-2 border-card ring-1 ring-border">
-                  <AvatarFallback className="text-[9px] font-semibold bg-muted text-foreground">
+                  <AvatarFallback className="text-xs font-semibold bg-muted text-foreground">
                     {inits}
                   </AvatarFallback>
                 </Avatar>
               );
             })}
             {displayCount > 3 && (
-              <div className="size-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-semibold text-muted-foreground border-2 border-card">
+              <div className="size-6 rounded-full bg-muted flex items-center justify-center text-xs font-semibold text-muted-foreground border-2 border-card">
                 +{displayCount - 3}
               </div>
             )}
