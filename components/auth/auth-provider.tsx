@@ -22,7 +22,9 @@ export function AuthProvider({
   children: ReactNode;
 }) {
   const [user, setUser] = useState<User | null>(initialUser ?? null);
-  const [isLoading, setIsLoading] = useState(!initialUser);
+  // `undefined` means the server has not told us yet (shell mount): stay in
+  // loading instead of briefly treating the user as signed out.
+  const [isLoading, setIsLoading] = useState(initialUser === undefined);
   const router = useRouter();
 
   const refreshUser = useCallback(async () => {
@@ -42,27 +44,43 @@ export function AuthProvider({
   }, []);
 
   useEffect(() => {
-    let active = true;
+    if (initialUser !== undefined) return;
 
-    if (!initialUser) {
-      fetch("/api/auth/me", { cache: "no-store" })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((json) => {
-          if (active) {
-            setUser(json?.data?.user ?? null);
-            setIsLoading(false);
-          }
-        })
-        .catch(() => {
-          if (active) {
-            setUser(null);
-            setIsLoading(false);
-          }
-        });
+    let active = true;
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    let attempts = 0;
+
+    async function load() {
+      attempts++;
+      try {
+        const res = await fetch("/api/auth/me", { cache: "no-store" });
+        const json = res.ok ? await res.json() : null;
+        const nextUser = json?.data?.user ?? null;
+        if (!active) return;
+        // A transient null/failed response must not flip a signed-in user
+        // to "Sign in" — retry before settling as signed out.
+        if (!nextUser && attempts < 3) {
+          retry = setTimeout(load, 500);
+          return;
+        }
+        setUser(nextUser);
+        setIsLoading(false);
+      } catch {
+        if (!active) return;
+        if (attempts < 3) {
+          retry = setTimeout(load, 500);
+          return;
+        }
+        setUser(null);
+        setIsLoading(false);
+      }
     }
+
+    load();
 
     return () => {
       active = false;
+      if (retry) clearTimeout(retry);
     };
   }, [initialUser]);
 

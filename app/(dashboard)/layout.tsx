@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/layout/app-sidebar";
@@ -8,11 +9,7 @@ import { getSession } from "@/lib/auth";
 
 export const instant = false;
 
-export default async function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+async function DashboardShell({ children }: { children: React.ReactNode }) {
   const session = await getSession();
 
   if (!session) {
@@ -31,5 +28,17 @@ export default async function DashboardLayout({
         </SidebarInset>
       </SidebarProvider>
     </AuthProvider>
+  );
+}
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <DashboardShell>{children}</DashboardShell>
+    </Suspense>
   );
 }
