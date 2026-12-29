@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { User, Role, Team } from "@/types";
 import { createUserSchema } from "@/lib/validations/user";
+import { ROLE_CONFIG } from "@/lib/constants";
 import { Loader2, Lock, Mail, User as UserIcon } from "lucide-react";
 import { toast } from "sonner";
 
@@ -65,7 +66,7 @@ export function InviteUserDialog({
       const json = await res.json();
 
       if (!res.ok) {
-        toast.error("Seat provisioning failed", {
+        toast.error("Could not create user", {
           description: json.error?.message ?? "Could not create user account.",
         });
         setIsSubmitting(false);
@@ -75,8 +76,8 @@ export function InviteUserDialog({
       const createdUser = json.data?.user;
       onUserInvited?.(createdUser);
 
-      toast.success("Seat provisioned successfully", {
-        description: `Created account for ${name} (${role}).`,
+      toast.success("User created", {
+        description: `Created account for ${name} as ${ROLE_CONFIG[role].label}.`,
       });
 
       // Reset form
@@ -100,75 +101,91 @@ export function InviteUserDialog({
       <DialogContent className="max-w-md p-6">
         <DialogHeader>
           <DialogTitle className="text-lg font-semibold tracking-tight">
-            Provision New Member Seat
+            Invite member
           </DialogTitle>
-          <DialogDescription className="text-xs text-muted-foreground">
-            Onboard a team member to the workspace directory and allocate their initial RBAC entitlement tier.
+          <DialogDescription>
+            Create a user account with an email and password. They can sign in right away.
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4 mt-2">
+        <form onSubmit={handleSubmit} className="space-y-5 pt-2">
           {/* Member Name */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">
-              Full Name <span className="text-destructive">*</span>
+            <label htmlFor="invite-name" className="text-sm font-medium text-foreground">
+              Full name <span className="text-destructive">*</span>
             </label>
             <div className="relative">
-              <UserIcon className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
+              <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <Input
-                placeholder="e.g. Elena Rostova"
+                id="invite-name"
+                placeholder="Elena Rostova"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="h-9 pl-9 text-xs"
+                className="h-10 pl-10 text-sm"
               />
             </div>
           </div>
 
           {/* Member Email */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">
-              Corporate Email <span className="text-destructive">*</span>
+            <label htmlFor="invite-email" className="text-sm font-medium text-foreground">
+              Email <span className="text-destructive">*</span>
             </label>
             <div className="relative">
-              <Mail className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <Input
+                id="invite-email"
                 type="email"
-                placeholder="e.g. member@crewbase.internal"
+                placeholder="name@crewbase.dev"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="h-9 pl-9 text-xs"
+                className="h-10 pl-10 text-sm"
               />
             </div>
           </div>
 
           {/* Initial Password */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">
-              Initial Password <span className="text-destructive">*</span>
+            <label htmlFor="invite-password" className="text-sm font-medium text-foreground">
+              Initial password <span className="text-destructive">*</span>
             </label>
             <div className="relative">
-              <Lock className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <Input
+                id="invite-password"
                 type="password"
-                placeholder="Min 8 chars, at least 1 letter & 1 number"
+                placeholder="Set a password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={8}
-                className="h-9 pl-9 text-xs"
+                autoComplete="new-password"
+                className="h-10 pl-10 text-sm"
               />
             </div>
+            <p className="text-xs text-muted-foreground">
+              At least 8 characters, with letters and numbers.
+            </p>
           </div>
 
           {/* Role */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">
+            <label htmlFor="invite-role" className="text-sm font-medium text-foreground">
               Role <span className="text-destructive">*</span>
             </label>
-            <Select value={role} onValueChange={(val) => setRole(val as Role)}>
-              <SelectTrigger className="h-9 text-xs w-full">
+            <Select
+              items={{
+                [Role.ADMIN]: ROLE_CONFIG[Role.ADMIN].label,
+                [Role.MANAGER]: ROLE_CONFIG[Role.MANAGER].label,
+                [Role.USER]: ROLE_CONFIG[Role.USER].label,
+                [Role.GUEST]: ROLE_CONFIG[Role.GUEST].label,
+              }}
+              value={role}
+              onValueChange={(val) => setRole(val as Role)}
+            >
+              <SelectTrigger id="invite-role" className="h-10 w-full text-sm">
                 <SelectValue placeholder="Select a role" />
               </SelectTrigger>
               <SelectContent>
@@ -190,11 +207,15 @@ export function InviteUserDialog({
 
           {/* Team */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-foreground">
+            <label htmlFor="invite-team" className="text-sm font-medium text-foreground">
               Team (optional)
             </label>
-            <Select value={teamId} onValueChange={(val) => setTeamId(val ?? "none")}>
-              <SelectTrigger className="h-9 text-xs w-full">
+            <Select
+              items={{ none: "No team", ...Object.fromEntries(teams.map((t) => [t.id, `${t.name} (${t.code})`])) }}
+              value={teamId}
+              onValueChange={(val) => setTeamId(val ?? "none")}
+            >
+              <SelectTrigger id="invite-team" className="h-10 w-full text-sm">
                 <SelectValue placeholder="Select a team" />
               </SelectTrigger>
               <SelectContent>
@@ -214,25 +235,19 @@ export function InviteUserDialog({
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => onOpenChange(false)}
               disabled={isSubmitting}
             >
               Cancel
             </Button>
-            <Button
-              type="submit"
-              size="sm"
-              disabled={isSubmitting}
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
-            >
+            <Button type="submit" disabled={isSubmitting}>
               {isSubmitting ? (
                 <>
-                  <Loader2 className="size-3.5 animate-spin mr-1.5" />
-                  <span>Provisioning...</span>
+                  <Loader2 className="size-4 animate-spin mr-1.5" />
+                  <span>Creating user...</span>
                 </>
               ) : (
-                <span>Provision Seat</span>
+                <span>Create user</span>
               )}
             </Button>
           </DialogFooter>

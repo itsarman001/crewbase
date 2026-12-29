@@ -360,37 +360,27 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
             className="gap-1.5 h-8 bg-primary text-primary-foreground hover:bg-primary/90"
           >
             <UserPlus className="size-3.5" />
-            <span>Invite Member</span>
+            <span>Invite member</span>
           </Button>
         )}
       </PageHeader>
-
-      {/* Directory count summary */}
-      <div className="flex items-center justify-between p-3 rounded-lg bg-card border border-border shadow-2xs">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span>Active directory roster:</span>
-          <span className="font-semibold text-foreground px-2 py-0.5 rounded-md bg-muted border border-border">
-            {filteredUsers.length} members
-          </span>
-        </div>
-      </div>
 
       {/* Search & Filter Toolbar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-lg bg-card border border-border shadow-2xs">
         <div className="flex flex-1 flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           {/* Search Input */}
-          <div className="relative flex-1 min-w-[200px]">
+          <div className="relative flex-1 min-w-[200px] max-w-md">
             <Search className="absolute left-3 top-2.5 size-3.5 text-muted-foreground pointer-events-none" />
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search users"
+              placeholder="Search users" aria-label="Search users"
               className="h-8 pl-8 text-xs bg-muted/30 border-border"
             />
           </div>
 
           {/* Role Filter */}
-          <Select value={roleFilter} onValueChange={(val) => setRoleFilter(val ?? "all")}>
+          <Select items={{ all: "All roles", admin: "Admin", manager: "Manager", user: "User", guest: "Guest" }} value={roleFilter} onValueChange={(val) => setRoleFilter(val ?? "all")}>
             <SelectTrigger className="h-8 w-full sm:w-36 text-xs bg-muted/30">
               <SelectValue placeholder="All roles" />
             </SelectTrigger>
@@ -404,7 +394,7 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
           </Select>
 
           {/* Team Filter */}
-          <Select value={teamFilter} onValueChange={(val) => setTeamFilter(val ?? "all")}>
+          <Select items={{ all: "All teams", ...Object.fromEntries(teams.map((t) => [t.id, t.name])) }} value={teamFilter} onValueChange={(val) => setTeamFilter(val ?? "all")}>
             <SelectTrigger className="h-8 w-full sm:w-44 text-xs bg-muted/30">
               <SelectValue placeholder="All teams" />
             </SelectTrigger>
@@ -430,6 +420,9 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
               <span>Clear</span>
             </Button>
           )}
+          <p className="text-xs text-muted-foreground whitespace-nowrap sm:ml-auto">
+            {filteredUsers.length} {filteredUsers.length === 1 ? "member" : "members"}
+          </p>
         </div>
       </div>
 
@@ -439,7 +432,7 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
         data={filteredUsers}
         pageSize={10}
         emptyTitle="No members found"
-        emptyDescription="No directory members match the active filters or search criteria."
+        emptyDescription="No members match your search or filters."
       />
 
       {/* Connected Dialogs */}

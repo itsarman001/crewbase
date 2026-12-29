@@ -118,7 +118,7 @@ export function DataTable<T extends { id?: string | number }>({
                 className="hover:bg-muted/40 transition-colors border-b border-border/60 last:border-0"
               >
                 {columns.map((column, colIndex) => (
-                  <TableCell key={colIndex} className={cn("py-3 text-sm", column.className)}>
+                  <TableCell key={colIndex} className={cn("py-2.5 text-sm", column.className)}>
                     {column.cell
                       ? column.cell(row)
                       : column.accessorKey

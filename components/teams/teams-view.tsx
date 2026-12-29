@@ -121,7 +121,7 @@ export function TeamsView({ initialTeams, initialUsers }: TeamsViewProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <Select value={sortBy} onValueChange={(val) => setSortBy(val ?? "members-desc")}>
+          <Select items={{ "members-desc": "Most members first", alpha: "Alphabetical (A-Z)" }} value={sortBy} onValueChange={(val) => setSortBy(val ?? "members-desc")}>
             <SelectTrigger className="h-8 w-44 text-xs bg-muted/30">
               <SelectValue placeholder="Sort teams" />
             </SelectTrigger>
