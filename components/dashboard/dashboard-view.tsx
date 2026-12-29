@@ -226,17 +226,17 @@ export function DashboardView({
             {roleDistribution.map((item, idx) => {
               const bg =
                 idx === 0
-                  ? "bg-indigo-600"
+                  ? "bg-role-admin"
                   : idx === 1
-                  ? "bg-blue-600"
+                  ? "bg-role-manager"
                   : idx === 2
-                  ? "bg-zinc-400 dark:bg-zinc-600"
-                  : "bg-zinc-200 dark:bg-zinc-800";
+                  ? "bg-muted-foreground/50"
+                  : "bg-muted-foreground/25";
               return (
                 <div
                   key={item.role}
                   style={{ width: `${item.percentage}%` }}
-                  className={`${bg} transition-all`}
+                  className={bg}
                   title={`${item.label}: ${item.count}`}
                 />
               );

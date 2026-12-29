@@ -20,11 +20,11 @@ import {
 import { toast } from "sonner";
 
 const TEAM_ICONS: Record<string, ReactNode> = {
-  team_core_eng: <Terminal className="size-5 text-primary" />,
-  team_platform_infra: <Server className="size-5 text-blue-600" />,
-  team_design_systems: <Palette className="size-5 text-indigo-600" />,
-  team_product_ops: <FolderKanban className="size-5 text-amber-600" />,
-  team_secops: <ShieldCheck className="size-5 text-emerald-600" />,
+  team_core_eng: <Terminal className="size-4 text-muted-foreground" />,
+  team_platform_infra: <Server className="size-4 text-muted-foreground" />,
+  team_design_systems: <Palette className="size-4 text-muted-foreground" />,
+  team_product_ops: <FolderKanban className="size-4 text-muted-foreground" />,
+  team_secops: <ShieldCheck className="size-4 text-muted-foreground" />,
 };
 
 interface TeamCardProps {
@@ -49,7 +49,7 @@ export function TeamCard({ team, members = [], onManageRoster }: TeamCardProps) 
     setTimeout(() => setHasCopied(false), 2000);
   };
 
-  const icon = TEAM_ICONS[team.id] ?? <Headphones className="size-5 text-primary" />;
+  const icon = TEAM_ICONS[team.id] ?? <Headphones className="size-4 text-muted-foreground" />;
 
   return (
     <Card className="flex flex-col justify-between border border-border bg-card shadow-xs hover:shadow-sm transition-all duration-200 group overflow-hidden">

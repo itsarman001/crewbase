@@ -84,9 +84,6 @@ export function LoginForm() {
 
       {/* Login Card */}
       <div className="w-full bg-card rounded-xl border border-border shadow-xs p-6 sm:p-7 flex flex-col relative overflow-hidden">
-        {/* Top brand gradient line */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-300 via-primary to-blue-600" />
-
         {/* Card Header */}
         <div className="text-center mb-5">
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
