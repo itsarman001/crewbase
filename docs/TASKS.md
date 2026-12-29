@@ -51,6 +51,7 @@ Use the Stitch MCP for designs and the shadcn MCP for components.
 - [x] 3.5 Security review: cookie flags, no password leakage, rate-limit login (optional)
 - [x] 3.6 Unslop polish pass: app-wide copy/type/color/motion cleanup on `develop` (plain Team naming, real dashboard stats, sentence-case labels, role-token chart colors, `transition-colors`); no backend/API-shape changes, no push to `main`. See `docs/superpowers/specs/2026-12-29-unslop-design.md`
 - [x] 3.7 Spacing and select-label fixes from the rendered app: Base UI select label maps (no raw `all`/`USER`/`none` values), users toolbar count inline (roster strip removed), decorative header search removed, invite-dialog label/input sizing, account popup with sign out from the header chip and sidebar footer (wired to `POST /api/auth/logout`)
+- [x] 3.8 Auth header flash fix (verified in Playwright/Chromium): session-dependent dashboard layout wrapped in `Suspense` so the static shell no longer prerenders `getSession()` (console `Date.now()` prerender errors gone) and `AuthProvider` only mounts with a real user; unknown-session fallback now retries instead of settling on “Sign in”. Also removed the header’s left vertical separator, aligned sidebar/header border tones, and fixed the Admins stat pill wrapping. Dev-only: sidebar footer account button sits under the Next.js dev overlay at bottom-left in `next dev`
 
 ## Follow-ups / notes
 - **Phase 2 "TODO: wire up" inventory**:
