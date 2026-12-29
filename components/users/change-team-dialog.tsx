@@ -134,7 +134,7 @@ export function ChangeTeamDialog({
           <div
             onClick={() => setSelectedTeamId(null)}
             className={cn(
-              "flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-all",
+              "flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors",
               selectedTeamId === null
                 ? "border-primary bg-primary/5 ring-1 ring-primary/20"
                 : "border-border hover:border-border/80 hover:bg-muted/30"
@@ -168,7 +168,7 @@ export function ChangeTeamDialog({
                 key={team.id}
                 onClick={() => setSelectedTeamId(team.id)}
                 className={cn(
-                  "flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-all",
+                  "flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors",
                   isSelected
                     ? "border-primary bg-primary/5 ring-1 ring-primary/20"
                     : "border-border hover:border-border/80 hover:bg-muted/30"

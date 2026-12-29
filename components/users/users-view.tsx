@@ -369,7 +369,7 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
       <div className="flex items-center justify-between p-3 rounded-lg bg-card border border-border shadow-2xs">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <span>Active directory roster:</span>
-          <span className="font-semibold text-foreground px-2 py-0.5 rounded-full bg-muted border border-border">
+          <span className="font-semibold text-foreground px-2 py-0.5 rounded-md bg-muted border border-border">
             {filteredUsers.length} members
           </span>
         </div>

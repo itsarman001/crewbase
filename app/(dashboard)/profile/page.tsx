@@ -161,7 +161,7 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => handleThemeChange("light")}
-              className={`flex flex-col items-center gap-2 p-3 rounded-lg border text-xs font-medium transition-all ${
+              className={`flex flex-col items-center gap-2 p-3 rounded-lg border text-xs font-medium transition-colors ${
                 theme === "light"
                   ? "border-primary bg-primary/5 ring-1 ring-primary/40 text-foreground"
                   : "border-border hover:bg-muted/40 text-muted-foreground"
@@ -174,7 +174,7 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => handleThemeChange("dark")}
-              className={`flex flex-col items-center gap-2 p-3 rounded-lg border text-xs font-medium transition-all ${
+              className={`flex flex-col items-center gap-2 p-3 rounded-lg border text-xs font-medium transition-colors ${
                 theme === "dark"
                   ? "border-primary bg-primary/5 ring-1 ring-primary/40 text-foreground"
                   : "border-border hover:bg-muted/40 text-muted-foreground"
@@ -187,7 +187,7 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => handleThemeChange("system")}
-              className={`flex flex-col items-center gap-2 p-3 rounded-lg border text-xs font-medium transition-all ${
+              className={`flex flex-col items-center gap-2 p-3 rounded-lg border text-xs font-medium transition-colors ${
                 theme === "system"
                   ? "border-primary bg-primary/5 ring-1 ring-primary/40 text-foreground"
                   : "border-border hover:bg-muted/40 text-muted-foreground"

@@ -52,7 +52,7 @@ export function TeamCard({ team, members = [], onManageRoster }: TeamCardProps) 
   const icon = TEAM_ICONS[team.id] ?? <Headphones className="size-4 text-muted-foreground" />;
 
   return (
-    <Card className="flex flex-col justify-between border border-border bg-card shadow-xs hover:shadow-sm transition-all duration-200 group overflow-hidden">
+    <Card className="flex flex-col justify-between border border-border bg-card shadow-xs transition-colors group overflow-hidden">
       <CardContent className="p-5 flex flex-col gap-3 h-full justify-between">
         <div className="space-y-3">
           {/* Header */}
@@ -71,7 +71,7 @@ export function TeamCard({ team, members = [], onManageRoster }: TeamCardProps) 
               </div>
             </div>
             {team.department && (
-              <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-xs font-medium shrink-0">
+              <span className="px-2 py-0.5 rounded-md bg-muted text-muted-foreground text-xs font-medium shrink-0">
                 {team.department}
               </span>
             )}

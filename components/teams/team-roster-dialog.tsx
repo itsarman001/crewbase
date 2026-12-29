@@ -111,7 +111,7 @@ export function TeamRosterDialog({
             <DialogTitle className="text-lg font-semibold tracking-tight">
               {team.name}
             </DialogTitle>
-            <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-muted text-muted-foreground font-mono">
+            <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-muted text-muted-foreground font-mono">
               {team.code}
             </span>
           </div>

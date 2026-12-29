@@ -90,7 +90,7 @@ export function TeamsView({ initialTeams, initialUsers }: TeamsViewProps) {
       <PageHeader
         title="Teams"
         badge={
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+          <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-muted text-muted-foreground">
             {teams.length} teams
           </span>
         }
