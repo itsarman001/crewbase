@@ -45,7 +45,7 @@ export function TeamRosterDialog({
     ? can(currentUser, "teams:manage_members", { targetTeamId: team.id })
     : false;
 
-  const squadMembers = members.filter((m) => m.teamId === team.id);
+  const teamMembers = members.filter((m) => m.teamId === team.id);
   const unassignedUsers = allUsers.filter((u) => !u.teamId);
 
   const handleCopy = () => {
@@ -116,11 +116,11 @@ export function TeamRosterDialog({
             </span>
           </div>
           <DialogDescription className="text-xs text-muted-foreground">
-            {team.description ?? "Active operational squad"}
+            {team.description ?? "No description yet"}
           </DialogDescription>
         </DialogHeader>
 
-        {/* Squad Metadata Pill */}
+        {/* Team code */}
         <div className="flex items-center justify-between p-3 rounded-lg bg-muted/40 border border-border">
           <div className="flex items-center gap-2">
             <span className="text-xs text-muted-foreground font-medium">Join Code:</span>
@@ -138,7 +138,7 @@ export function TeamRosterDialog({
           </div>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Users className="size-3.5 text-primary" />
-            <span className="font-semibold text-foreground">{squadMembers.length}</span> assigned
+            <span className="font-semibold text-foreground">{teamMembers.length}</span> assigned
           </div>
         </div>
 
@@ -171,14 +171,14 @@ export function TeamRosterDialog({
 
         {/* Members List */}
         <div className="space-y-2 mt-2">
-          <h4 className="text-xs font-semibold text-foreground">Squad Roster</h4>
+          <h4 className="text-xs font-semibold text-foreground">Members</h4>
           <div className="divide-y divide-border border border-border rounded-lg bg-card max-h-60 overflow-y-auto">
-            {squadMembers.length === 0 ? (
+            {teamMembers.length === 0 ? (
               <div className="p-4 text-center text-xs text-muted-foreground">
-                No personnel currently assigned to this squad.
+                No members in this team yet.
               </div>
             ) : (
-              squadMembers.map((member) => {
+              teamMembers.map((member) => {
                 const inits = member.name
                   .split(" ")
                   .map((n) => n[0])

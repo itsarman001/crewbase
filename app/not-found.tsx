@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { FileQuestion, ArrowLeft, Home } from "lucide-react";
+import { FileQuestion, Home } from "lucide-react";
 
 export default function NotFound() {
   return (
@@ -20,25 +20,17 @@ export default function NotFound() {
               Page Not Found
             </h1>
             <p className="text-sm text-muted-foreground">
-              The requested directory route or workspace resource could not be located.
+              The page you requested does not exist.
             </p>
           </div>
 
           <div className="pt-2 flex flex-col sm:flex-row gap-2 justify-center">
             <Button
-              variant="outline"
-              size="sm"
-              render={<Link href="/dashboard" className="gap-1.5" />}
-            >
-              <ArrowLeft className="size-3.5" />
-              <span>Back to Safety</span>
-            </Button>
-            <Button
               size="sm"
               render={<Link href="/dashboard" className="gap-1.5 bg-primary text-primary-foreground" />}
             >
               <Home className="size-3.5" />
-              <span>Workspace Dashboard</span>
+              <span>Go to dashboard</span>
             </Button>
           </div>
         </CardContent>

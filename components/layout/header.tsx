@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/input";
 const ROUTE_NAMES: Record<string, string> = {
   "/dashboard": "Dashboard",
   "/users": "Directory & Users",
-  "/teams": "Squads & Teams",
+  "/teams": "Teams",
   "/roles": "Roles & Access Control",
   "/profile": "Profile & Security",
   "/system-states": "System States Preview",

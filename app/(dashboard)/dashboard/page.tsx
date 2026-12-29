@@ -12,10 +12,18 @@ export default async function DashboardPage() {
     redirect("/login?reason=session_expired");
   }
 
-  const [totalUsers, totalTeams, adminCount, roleGroups, recentUsersList] = await Promise.all([
+  const [
+    totalUsers,
+    totalTeams,
+    adminCount,
+    unassignedCount,
+    roleGroups,
+    recentUsersList,
+  ] = await Promise.all([
     prisma.user.count(),
     prisma.team.count(),
     prisma.user.count({ where: { role: Role.ADMIN } }),
+    prisma.user.count({ where: { teamId: null } }),
     prisma.user.groupBy({
       by: ["role"],
       _count: { id: true },
@@ -29,32 +37,29 @@ export default async function DashboardPage() {
 
   const stats: StatMetric[] = [
     {
-      title: "Total Members",
+      title: "Total members",
       value: totalUsers.toString(),
-      change: "Live directory",
-      trend: "up",
-      description: "Active identity directory accounts",
+      trend: "neutral",
+      description: "All accounts in this workspace",
     },
     {
-      title: "Active Squads",
+      title: "Active teams",
       value: totalTeams.toString(),
-      change: "100% operational",
       trend: "neutral",
-      description: "Scoped cross-functional teams",
+      description: "Teams in this workspace",
     },
     {
-      title: "Admin Seats",
+      title: "Admins",
       value: `${adminCount} / ${totalUsers}`,
-      change: adminCount > 1 ? "Safe threshold" : "Min threshold",
+      change: adminCount > 1 ? "Safe threshold" : "Minimum threshold",
       trend: "neutral",
-      description: "High privilege tier holders",
+      description: "Members with the Admin role",
     },
     {
-      title: "Access Posture",
-      value: "99.2%",
-      change: "SOC-2 baseline",
-      trend: "up",
-      description: "Zero-trust policy compliance",
+      title: "Without a team",
+      value: unassignedCount.toString(),
+      trend: "neutral",
+      description: "Members not assigned to a team",
     },
   ];
 
@@ -79,9 +84,9 @@ export default async function DashboardPage() {
     const isNew = i === 0;
     return {
       id: `act_${u.id}`,
-      action: isNew ? "Account provisioned" : "Squad allocation",
-      detail: `${u.name} assigned ${u.role} entitlement (${u.team?.name ?? "Direct / Unassigned"})`,
-      actor: "Workspace Security System",
+      action: isNew ? "Account created" : "Team assignment",
+      detail: `${u.name} — ${ROLE_CONFIG[u.role].label} · ${u.team?.name ?? "No team"}`,
+      actor: "System",
       time: new Date(u.createdAt).toLocaleDateString(undefined, {
         month: "short",
         day: "numeric",

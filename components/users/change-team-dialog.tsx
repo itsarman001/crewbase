@@ -63,8 +63,8 @@ export function ChangeTeamDialog({
       const json = await res.json();
 
       if (!res.ok) {
-        toast.error("Squad assignment failed", {
-          description: json.error?.message ?? "Could not assign member to squad.",
+        toast.error("Could not update team", {
+          description: json.error?.message ?? "Could not assign the member to a team.",
         });
         setIsSaving(false);
         return;
@@ -72,10 +72,10 @@ export function ChangeTeamDialog({
 
       const chosenTeam = teams.find((t) => t.id === selectedTeamId) ?? null;
       onTeamChanged?.(user.id, chosenTeam);
-      toast.success(`Squad updated for ${user.name}`, {
+      toast.success(`Team updated for ${user.name}`, {
         description: chosenTeam
           ? `Transferred to ${chosenTeam.name}.`
-          : "Removed from squad assignments.",
+          : "Removed from their team.",
       });
       onOpenChange(false);
     } catch {
@@ -94,10 +94,10 @@ export function ChangeTeamDialog({
       <DialogContent className="max-w-md p-6">
         <DialogHeader>
           <DialogTitle className="text-lg font-semibold tracking-tight">
-            Assign Squad
+            Assign team
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
-            Move this member between engineering squads or unassign from current squad.
+            Move this member to another team, or remove them from their current team.
           </DialogDescription>
         </DialogHeader>
 
@@ -120,7 +120,7 @@ export function ChangeTeamDialog({
           </div>
           <div className="text-right shrink-0">
             <span className="text-xs text-muted-foreground font-medium block">
-              Current Squad
+              Current team
             </span>
             <span className="text-xs font-medium text-foreground">
               {currentTeam ? currentTeam.name : "Unassigned"}
@@ -128,7 +128,7 @@ export function ChangeTeamDialog({
           </div>
         </div>
 
-        {/* Squad Selection List */}
+        {/* Team selection list */}
         <div className="space-y-2 mt-2 max-h-60 overflow-y-auto pr-1">
           {/* Option: Unassigned / Direct */}
           <div
@@ -152,7 +152,7 @@ export function ChangeTeamDialog({
             </div>
             <div>
               <span className="text-sm font-medium text-foreground block">
-                No Squad / Unassigned
+                No team
               </span>
               <span className="text-xs text-muted-foreground">
                 Standalone member or external consultant
@@ -160,7 +160,7 @@ export function ChangeTeamDialog({
             </div>
           </div>
 
-          {/* Squad options */}
+          {/* Team options */}
           {teams.map((team) => {
             const isSelected = selectedTeamId === team.id;
             return (
@@ -195,7 +195,7 @@ export function ChangeTeamDialog({
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground line-clamp-1">
-                    {team.description || "Active squad"}
+                    {team.description || "No description yet"}
                   </p>
                 </div>
               </div>

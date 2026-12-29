@@ -134,7 +134,7 @@ export async function createUser(actor: User, input: CreateUserInput): Promise<U
       where: { id: input.teamId },
     });
     if (!team) {
-      throw new UserServiceError("Specified squad not found", "NOT_FOUND", 404);
+      throw new UserServiceError("Specified team not found", "NOT_FOUND", 404);
     }
   }
 
@@ -205,11 +205,11 @@ export async function updateUser(
         destinationTeamId,
       })
     ) {
-      throw new UserServiceError("You do not have permission to reassign squads", "FORBIDDEN", 403);
+      throw new UserServiceError("You do not have permission to reassign teams", "FORBIDDEN", 403);
     }
     if (destinationTeamId) {
       const team = await prisma.team.findUnique({ where: { id: destinationTeamId } });
-      if (!team) throw new UserServiceError("Squad not found", "NOT_FOUND", 404);
+      if (!team) throw new UserServiceError("Team not found", "NOT_FOUND", 404);
       dataToUpdate.team = { connect: { id: destinationTeamId } };
     } else {
       dataToUpdate.team = { disconnect: true };
@@ -318,13 +318,13 @@ export async function changeUserTeam(
       isSelf: actor.id === targetId,
     })
   ) {
-    throw new UserServiceError("You do not have permission to reassign squads", "FORBIDDEN", 403);
+    throw new UserServiceError("You do not have permission to reassign teams", "FORBIDDEN", 403);
   }
 
   if (newTeamId) {
     const teamExists = await prisma.team.findUnique({ where: { id: newTeamId } });
     if (!teamExists) {
-      throw new UserServiceError("Target squad does not exist", "NOT_FOUND", 404);
+      throw new UserServiceError("Target team does not exist", "NOT_FOUND", 404);
     }
   }
 

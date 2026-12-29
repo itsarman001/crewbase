@@ -61,13 +61,13 @@ export function RolesView({ roleCounts }: RolesViewProps) {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Roles & Access Control"
+        title="Roles and permissions"
         badge={<RoleBadge role={Role.ADMIN} size="sm" />}
-        description="Enterprise zero-trust role definitions, permission entitlements, and privilege allocation."
+        description="What each role can do, and who has it."
       >
         <Button variant="outline" size="sm" onClick={handleExport} className="gap-1.5 h-8">
           <Download className="size-3.5" />
-          <span>Export Matrix</span>
+          <span>Export</span>
         </Button>
         <Button
           size="sm"
@@ -76,11 +76,11 @@ export function RolesView({ roleCounts }: RolesViewProps) {
           className="gap-1.5 h-8 bg-primary text-primary-foreground hover:bg-primary/90"
         >
           <RefreshCw className={`size-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
-          <span>Audit Posture</span>
+          <span>Refresh</span>
         </Button>
       </PageHeader>
 
-      {/* Role Tier Cards */}
+      {/* Role cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {roles.map((role) => {
           const config = ROLE_CONFIG[role];
@@ -91,7 +91,7 @@ export function RolesView({ roleCounts }: RolesViewProps) {
                 <div className="flex items-center justify-between">
                   <RoleBadge role={role} />
                   <span className="text-xs font-medium text-muted-foreground">
-                    Tier {config.level} • {count} active
+                    {count} active
                   </span>
                 </div>
                 <h3 className="font-semibold text-sm text-foreground">{config.label}</h3>
@@ -108,10 +108,10 @@ export function RolesView({ roleCounts }: RolesViewProps) {
       <div className="flex items-start gap-3 p-3.5 rounded-lg bg-primary/5 border border-primary/20 text-foreground">
         <Lock className="size-4 text-primary shrink-0 mt-0.5" />
         <div className="space-y-0.5 text-xs">
-          <span className="font-semibold text-primary">Last Admin Protection Active</span>
+          <span className="font-semibold text-primary">Last admin protection</span>
           <p className="text-muted-foreground">
-            The workspace security policy enforces that the last remaining administrator cannot be demoted or removed.
-            Self-registration defaults strictly to the <span className="font-medium text-foreground">USER</span> role.
+            The last admin cannot be demoted or removed.
+            New accounts start with the <span className="font-medium text-foreground">USER</span> role.
           </p>
         </div>
       </div>
@@ -121,7 +121,7 @@ export function RolesView({ roleCounts }: RolesViewProps) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-1/3">Privilege Entitlement</TableHead>
+              <TableHead className="w-1/3">Permission</TableHead>
               <TableHead className="text-center">Admin</TableHead>
               <TableHead className="text-center">Manager</TableHead>
               <TableHead className="text-center">User</TableHead>

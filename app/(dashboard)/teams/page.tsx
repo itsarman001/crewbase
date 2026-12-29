@@ -16,8 +16,8 @@ export default async function TeamsPage() {
   if (!canAccessRoute(session.user.role, "/teams")) {
     return (
       <ForbiddenState
-        title="Squad Access Restricted"
-        description="Guest accounts do not have permission to view workspace squads and team structures."
+        title="Access restricted"
+        description="Guest accounts cannot view teams."
       />
     );
   }

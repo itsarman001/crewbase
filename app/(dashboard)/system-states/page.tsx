@@ -22,8 +22,8 @@ export default function SystemStatesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="System States & Error Handlers"
-        description="Preview of zero-trust exception screens, session expiration dialogs, and error boundaries."
+        title="System states"
+        description="Preview of session, access and error screens."
       />
 
       {/* Connectivity Banner */}
@@ -31,7 +31,7 @@ export default function SystemStatesPage() {
         <WifiOff className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
         <AlertTitle className="text-xs font-semibold">Simulated Offline State</AlertTitle>
         <AlertDescription className="text-xs">
-          Real-time WebSocket reconnection active. Changes will sync once back online.
+          Preview of the offline state. Changes sync when the connection returns.
         </AlertDescription>
       </Alert>
 
@@ -46,7 +46,7 @@ export default function SystemStatesPage() {
               <CardTitle className="text-base font-semibold">Session Expired</CardTitle>
             </div>
             <CardDescription className="text-xs">
-              Triggered when the httpOnly authentication JWT is expired or revoked.
+              Shown when your session has expired or been revoked.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -57,12 +57,12 @@ export default function SystemStatesPage() {
               <div className="space-y-1">
                 <h4 className="text-sm font-semibold text-foreground">Authentication Required</h4>
                 <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-                  Your credentials have expired. Please re-authenticate to continue.
+                  Your session has expired. Sign in again to continue.
                 </p>
               </div>
               <Button size="sm" render={<Link href="/login" className="gap-1.5" />}>
                 <LogIn className="size-3.5" />
-                <span>Return to Login</span>
+                <span>Sign in</span>
               </Button>
             </div>
           </CardContent>
@@ -78,7 +78,7 @@ export default function SystemStatesPage() {
               <CardTitle className="text-base font-semibold">Access Restricted</CardTitle>
             </div>
             <CardDescription className="text-xs">
-              Triggered when the signed-in role lacks scope to access a protected resource.
+              Shown when your role cannot access this page.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -87,9 +87,9 @@ export default function SystemStatesPage() {
                 <ShieldAlert className="size-5" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-sm font-semibold text-foreground">Insufficient Privilege Tier</h4>
+                <h4 className="text-sm font-semibold text-foreground">Admin role required</h4>
                 <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-                  You need ADMIN privilege to view or edit this section. Contact workspace owner.
+                  You need the Admin role to view or edit this section. Ask the workspace owner.
                 </p>
               </div>
               <Button
@@ -98,7 +98,7 @@ export default function SystemStatesPage() {
                 render={<Link href="/dashboard" className="gap-1.5" />}
               >
                 <ArrowLeft className="size-3.5" />
-                <span>Back to Dashboard</span>
+                <span>Go to dashboard</span>
               </Button>
             </div>
           </CardContent>
@@ -114,7 +114,7 @@ export default function SystemStatesPage() {
               <CardTitle className="text-base font-semibold">Resource Not Found</CardTitle>
             </div>
             <CardDescription className="text-xs">
-              Triggered when an unmapped route or nonexistent squad is requested.
+              Shown when a page or team code does not exist.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -125,7 +125,7 @@ export default function SystemStatesPage() {
               <div className="space-y-1">
                 <h4 className="text-sm font-semibold text-foreground">Page Not Found</h4>
                 <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-                  The requested resource or squad code does not exist.
+                  The page or team code you requested does not exist.
                 </p>
               </div>
               <Button
@@ -134,7 +134,7 @@ export default function SystemStatesPage() {
                 render={<Link href="/dashboard" className="gap-1.5" />}
               >
                 <ArrowLeft className="size-3.5" />
-                <span>Return to Dashboard</span>
+                <span>Go to dashboard</span>
               </Button>
             </div>
           </CardContent>
@@ -161,7 +161,7 @@ export default function SystemStatesPage() {
               <div className="space-y-1">
                 <h4 className="text-sm font-semibold text-foreground">Server Connection Interrupted</h4>
                 <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-                  An unexpected fault occurred in the downstream service. The incident has been logged.
+                  The server could not finish this request. Try again.
                 </p>
               </div>
               <Button
@@ -171,7 +171,7 @@ export default function SystemStatesPage() {
                 className="gap-1.5"
               >
                 <RotateCcw className="size-3.5" />
-                <span>Retry Request</span>
+                <span>Try again</span>
               </Button>
             </div>
           </CardContent>

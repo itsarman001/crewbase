@@ -100,16 +100,16 @@ export function DashboardView({
       },
     },
     {
-      header: "Privilege Tier",
+      header: "Role",
       cell: (user) => <RoleBadge role={user.role} />,
     },
     {
-      header: "Assigned Squad",
+      header: "Team",
       cell: (user) => (
         <span className="text-sm text-foreground/90">
           {user.team && typeof user.team === "object" && "name" in user.team
             ? user.team.name
-            : "Direct Guest / Unassigned"}
+            : "No team"}
         </span>
       ),
     },
@@ -140,7 +140,7 @@ export function DashboardView({
             </DropdownMenuItem>
             {currentUser?.role === Role.ADMIN && (
               <DropdownMenuItem render={<Link href="/roles" />}>
-                Audit Privileges
+                View roles
               </DropdownMenuItem>
             )}
           </DropdownMenuContent>
@@ -154,20 +154,15 @@ export function DashboardView({
       {/* Page Header */}
       <PageHeader
         title="Workspace Overview"
-        badge={
-          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            Zero-Trust Enforced
-          </span>
-        }
-        description="Real-time security posture, personnel directory health, and active squad allocations."
+        description="Members, teams and roles in this workspace"
       >
         <Button variant="outline" size="sm" render={<Link href="/teams" />} className="gap-1.5 h-8">
           <FolderKanban className="size-3.5" />
-          <span>Squads</span>
+          <span>Teams</span>
         </Button>
         <Button size="sm" render={<Link href="/users" />} className="gap-1.5 h-8 bg-primary text-primary-foreground hover:bg-primary/90">
           <Users className="size-3.5" />
-          <span>Manage Users</span>
+          <span>Manage users</span>
         </Button>
       </PageHeader>
 
@@ -199,14 +194,14 @@ export function DashboardView({
         })}
       </div>
 
-      {/* Role Privilege Distribution Bar */}
+      {/* Members by role */}
       <Card className="border border-border bg-card shadow-xs">
         <CardHeader className="pb-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <CardTitle className="text-base font-semibold">Role Privilege Allocation</CardTitle>
+              <CardTitle className="text-base font-semibold">Members by role</CardTitle>
               <CardDescription>
-                Enterprise zero-trust role segmentation across active personnel
+                How many members hold each role
               </CardDescription>
             </div>
             {currentUser?.role === Role.ADMIN && (
@@ -214,7 +209,7 @@ export function DashboardView({
                 href="/roles"
                 className="text-xs font-medium text-primary hover:underline flex items-center gap-1"
               >
-                <span>View full RBAC matrix</span>
+                <span>Roles and permissions</span>
                 <ExternalLink className="size-3" />
               </Link>
             )}
@@ -274,17 +269,17 @@ export function DashboardView({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight text-foreground">
-                Personnel Directory Snapshot
+                Recent members
               </h2>
               <p className="text-xs text-muted-foreground">
-                Active squad members and current privilege levels
+                Newest members and their roles
               </p>
             </div>
             <div className="flex items-center gap-2">
               <div className="relative w-48 sm:w-56">
                 <Search className="absolute left-2.5 top-2.5 size-3.5 text-muted-foreground" />
                 <Input
-                  placeholder="Filter members..."
+                  placeholder="Search" aria-label="Search members"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="h-8 pl-8 text-xs bg-card border-border"
@@ -322,10 +317,10 @@ export function DashboardView({
           <div>
             <h2 className="text-base font-semibold tracking-tight text-foreground flex items-center gap-1.5">
               <Activity className="size-4 text-primary" />
-              <span>Governance Telemetry</span>
+              <span>Recent activity</span>
             </h2>
             <p className="text-xs text-muted-foreground">
-              Recent privilege adjustments and workspace events
+              Latest accounts and team changes
             </p>
           </div>
 

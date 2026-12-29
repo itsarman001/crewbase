@@ -162,44 +162,44 @@ export function InviteUserDialog({
             </div>
           </div>
 
-          {/* RBAC Role Tier */}
+          {/* Role */}
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-foreground">
-              RBAC Role Tier <span className="text-destructive">*</span>
+              Role <span className="text-destructive">*</span>
             </label>
             <Select value={role} onValueChange={(val) => setRole(val as Role)}>
               <SelectTrigger className="h-9 text-xs w-full">
-                <SelectValue placeholder="Select privilege level" />
+                <SelectValue placeholder="Select a role" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={Role.ADMIN} className="text-xs">
-                  Admin — Full workspace administrative power
+                  Admin — Full control of the workspace
                 </SelectItem>
                 <SelectItem value={Role.MANAGER} className="text-xs">
-                  Manager — Scoped squad leadership & approvals
+                  Manager — Manages their own team's members
                 </SelectItem>
                 <SelectItem value={Role.USER} className="text-xs">
-                  User — Standard workspace contributor
+                  User — Regular member
                 </SelectItem>
                 <SelectItem value={Role.GUEST} className="text-xs">
-                  Guest — Restricted read-only observer
+                  Guest — Read-only
                 </SelectItem>
               </SelectContent>
             </Select>
           </div>
 
-          {/* Squad / Team Allocation */}
+          {/* Team */}
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-foreground">
-              Initial Squad Assignment
+              Team (optional)
             </label>
             <Select value={teamId} onValueChange={(val) => setTeamId(val ?? "none")}>
               <SelectTrigger className="h-9 text-xs w-full">
-                <SelectValue placeholder="Select assigned squad" />
+                <SelectValue placeholder="Select a team" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="none" className="text-xs">
-                  None / Unassigned Squad
+                  No team
                 </SelectItem>
                 {teams.map((t) => (
                   <SelectItem key={t.id} value={t.id} className="text-xs">

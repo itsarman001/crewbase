@@ -34,7 +34,7 @@ export function CreateTeamDialog({
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !code.trim()) {
-      toast.error("Please fill in squad name and squad code.");
+      toast.error("Enter a team name and code");
       return;
     }
 
@@ -53,14 +53,14 @@ export function CreateTeamDialog({
       const json = await res.json();
 
       if (!res.ok) {
-        toast.error("Squad creation failed", {
-          description: json.error?.message ?? "Could not create squad.",
+        toast.error("Could not create team", {
+          description: json.error?.message ?? "Could not create the team.",
         });
         setIsSubmitting(false);
         return;
       }
 
-      toast.success("Squad initialized successfully!", {
+      toast.success("Team created", {
         description: `Created ${name} (${code.toUpperCase()}).`,
       });
 
@@ -70,7 +70,7 @@ export function CreateTeamDialog({
       onTeamCreated?.(json.data.team);
       onOpenChange(false);
     } catch {
-      toast.error("Network error creating squad.");
+      toast.error("Network error. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -81,17 +81,17 @@ export function CreateTeamDialog({
       <DialogContent className="max-w-md p-6">
         <DialogHeader>
           <DialogTitle className="text-lg font-semibold tracking-tight">
-            Initialize New Squad
+            New team
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
-            Create an engineering squad or cross-functional team with a dedicated roster code.
+            Create a team. Members join with its code.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4 mt-2">
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-foreground">
-              Squad Name <span className="text-destructive">*</span>
+              Name <span className="text-destructive">*</span>
             </label>
             <div className="relative">
               <FolderKanban className="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
@@ -107,7 +107,7 @@ export function CreateTeamDialog({
 
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-foreground">
-              Squad Code <span className="text-destructive">*</span>
+              Team code <span className="text-destructive">*</span>
             </label>
             <Input
               placeholder="e.g. INFRA"
@@ -117,7 +117,7 @@ export function CreateTeamDialog({
               className="h-9 text-xs font-mono uppercase"
             />
             <p className="text-xs text-muted-foreground">
-              Unique 2-10 character code used by recruits during registration.
+              2–10 characters. Members enter this code when they register.
             </p>
           </div>
 
@@ -126,7 +126,7 @@ export function CreateTeamDialog({
               Mission / Description
             </label>
             <Input
-              placeholder="e.g. Kubernetes orchestration and CI/CD pipelines"
+              placeholder="What this team works on"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="h-9 text-xs"
@@ -152,10 +152,10 @@ export function CreateTeamDialog({
               {isSubmitting ? (
                 <>
                   <Loader2 className="size-3.5 animate-spin mr-1.5" />
-                  <span>Creating squad...</span>
+                  <span>Creating team...</span>
                 </>
               ) : (
-                <span>Create Squad</span>
+                <span>Create team</span>
               )}
             </Button>
           </DialogFooter>

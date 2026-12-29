@@ -88,13 +88,13 @@ export function TeamsView({ initialTeams, initialUsers }: TeamsViewProps) {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Teams & Squads"
+        title="Teams"
         badge={
           <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-            {teams.length} Active Squads
+            {teams.length} teams
           </span>
         }
-        description="Organize engineering workstreams, cross-functional squads, and member allocations."
+        description="Teams in this workspace and their members"
       >
         {canCreateTeam && (
           <Button
@@ -103,7 +103,7 @@ export function TeamsView({ initialTeams, initialUsers }: TeamsViewProps) {
             className="gap-1.5 h-8 bg-primary text-primary-foreground hover:bg-primary/90"
           >
             <Plus className="size-3.5" />
-            <span>Create Squad</span>
+            <span>Create team</span>
           </Button>
         )}
       </PageHeader>
@@ -115,7 +115,7 @@ export function TeamsView({ initialTeams, initialUsers }: TeamsViewProps) {
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search squad name, mission, or code..."
+            placeholder="Search teams"
             className="h-8 pl-8 text-xs bg-muted/30 border-border"
           />
         </div>
@@ -123,7 +123,7 @@ export function TeamsView({ initialTeams, initialUsers }: TeamsViewProps) {
         <div className="flex items-center gap-2">
           <Select value={sortBy} onValueChange={(val) => setSortBy(val ?? "members-desc")}>
             <SelectTrigger className="h-8 w-44 text-xs bg-muted/30">
-              <SelectValue placeholder="Sort squads" />
+              <SelectValue placeholder="Sort teams" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="members-desc">Most members first</SelectItem>
@@ -133,13 +133,13 @@ export function TeamsView({ initialTeams, initialUsers }: TeamsViewProps) {
         </div>
       </div>
 
-      {/* Squad Cards Grid */}
+      {/* Team cards */}
       {filteredTeams.length === 0 ? (
         <EmptyState
           icon={<FolderKanban className="size-10 text-muted-foreground/60" />}
-          title="No squads found"
-          description="No organizational squads match the current search criteria."
-          actionLabel={canCreateTeam ? "Initialize First Squad" : undefined}
+          title="No teams found"
+          description="No teams match your search."
+          actionLabel={canCreateTeam ? "Create your first team" : undefined}
           onAction={canCreateTeam ? () => setCreateDialogOpen(true) : undefined}
         />
       ) : (
@@ -165,7 +165,7 @@ export function TeamsView({ initialTeams, initialUsers }: TeamsViewProps) {
         onRosterChanged={refreshRoster}
       />
 
-      {/* Create Squad Dialog */}
+      {/* Create team dialog */}
       <CreateTeamDialog
         open={createDialogOpen}
         onOpenChange={setCreateDialogOpen}

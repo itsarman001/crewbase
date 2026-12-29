@@ -143,7 +143,7 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
   };
 
   const handleExportCSV = () => {
-    const headers = "Name,Email,Role,Squad,Created\n";
+    const headers = "Name,Email,Role,Team,Created\n";
     const rows = filteredUsers
       .map(
         (u) =>
@@ -217,13 +217,13 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
       cell: (user) => <RoleBadge role={user.role} />,
     },
     {
-      header: "Squad / Team",
+      header: "Team",
       cell: (user) => (
         <span className="text-sm text-foreground">
           {user.team && typeof user.team === "object" && "name" in user.team ? (
             user.team.name
           ) : (
-            <span className="text-muted-foreground italic text-xs">No squad</span>
+            <span className="text-muted-foreground text-xs">No team</span>
           )}
         </span>
       ),
@@ -318,7 +318,7 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
                   className="cursor-pointer"
                 >
                   <FolderKanban className="size-4 text-muted-foreground mr-2" />
-                  <span>Assign squad</span>
+                  <span>Assign team</span>
                 </DropdownMenuItem>
               )}
               {canDeleteThisUser && (
@@ -406,10 +406,10 @@ export function UsersView({ initialUsers, teams }: UsersViewProps) {
           {/* Team Filter */}
           <Select value={teamFilter} onValueChange={(val) => setTeamFilter(val ?? "all")}>
             <SelectTrigger className="h-8 w-full sm:w-44 text-xs bg-muted/30">
-              <SelectValue placeholder="All squads" />
+              <SelectValue placeholder="All teams" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All squads</SelectItem>
+              <SelectItem value="all">All teams</SelectItem>
               {teams.map((t) => (
                 <SelectItem key={t.id} value={t.id}>
                   {t.name}

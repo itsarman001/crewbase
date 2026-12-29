@@ -78,8 +78,8 @@ export function RegisterForm() {
         return;
       }
 
-      toast.success("Account created successfully!", {
-        description: `Welcome to Crewbase, ${result.data?.user?.name ?? name}!`,
+      toast.success("Account created", {
+        description: `Signed in as ${result.data?.user?.name ?? name}`,
       });
 
       router.push("/dashboard");
@@ -195,7 +195,7 @@ export function RegisterForm() {
           <div className="flex flex-col gap-1.5 text-left">
             <div className="flex items-center justify-between">
               <label htmlFor="teamCode" className="text-xs font-medium text-foreground">
-                Squad code
+                Team code
               </label>
               <span className="text-xs text-muted-foreground bg-muted px-1.5 py-0.5 rounded font-medium">
                 Optional
@@ -210,7 +210,7 @@ export function RegisterForm() {
               className="h-9 text-sm bg-muted/30 border-border font-mono uppercase"
             />
             <p className="text-xs text-muted-foreground">
-              Have a squad code? Enter it to join your team automatically.
+              Enter a team code to join that team.
             </p>
           </div>
 
@@ -248,7 +248,7 @@ export function RegisterForm() {
       {/* Compliance Note */}
       <div className="mt-4 text-center flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
         <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
-        <span>Protected by enterprise-grade encryption & SOC-2 compliance.</span>
+        <span>Passwords are stored hashed. Sessions use an httpOnly cookie.</span>
       </div>
     </div>
   );

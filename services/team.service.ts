@@ -63,11 +63,11 @@ export async function getTeamById(actor: User, teamId: string): Promise<Team> {
   });
 
   if (!team) {
-    throw new TeamServiceError("Squad not found", "NOT_FOUND", 404);
+    throw new TeamServiceError("Team not found", "NOT_FOUND", 404);
   }
 
   if (!can(actor, "teams:view", { targetTeamId: teamId })) {
-    throw new TeamServiceError("You do not have permission to view this squad", "FORBIDDEN", 403);
+    throw new TeamServiceError("You do not have permission to view this team", "FORBIDDEN", 403);
   }
 
   return {
@@ -86,7 +86,7 @@ export async function getTeamById(actor: User, teamId: string): Promise<Team> {
 
 export async function createTeam(actor: User, input: CreateTeamInput): Promise<Team> {
   if (!can(actor, "teams:create")) {
-    throw new TeamServiceError("Only administrators can create squads", "FORBIDDEN", 403);
+    throw new TeamServiceError("Only administrators can create teams", "FORBIDDEN", 403);
   }
 
   const [existingName, existingCode] = await Promise.all([
@@ -95,11 +95,11 @@ export async function createTeam(actor: User, input: CreateTeamInput): Promise<T
   ]);
 
   if (existingName) {
-    throw new TeamServiceError("A squad with this name already exists", "CONFLICT", 409);
+    throw new TeamServiceError("A team with this name already exists", "CONFLICT", 409);
   }
 
   if (existingCode) {
-    throw new TeamServiceError("A squad with this code already exists", "CONFLICT", 409);
+    throw new TeamServiceError("A team with this code already exists", "CONFLICT", 409);
   }
 
   const newTeam = await prisma.team.create({
@@ -129,17 +129,17 @@ export async function updateTeam(
 ): Promise<Team> {
   const team = await prisma.team.findUnique({ where: { id: teamId } });
   if (!team) {
-    throw new TeamServiceError("Squad not found", "NOT_FOUND", 404);
+    throw new TeamServiceError("Team not found", "NOT_FOUND", 404);
   }
 
   if (!can(actor, "teams:edit", { targetTeamId: teamId })) {
-    throw new TeamServiceError("You do not have permission to edit this squad", "FORBIDDEN", 403);
+    throw new TeamServiceError("You do not have permission to edit this team", "FORBIDDEN", 403);
   }
 
   if (input.name && input.name !== team.name) {
     const existingName = await prisma.team.findUnique({ where: { name: input.name } });
     if (existingName) {
-      throw new TeamServiceError("A squad with this name already exists", "CONFLICT", 409);
+      throw new TeamServiceError("A team with this name already exists", "CONFLICT", 409);
     }
   }
 
@@ -165,12 +165,12 @@ export async function updateTeam(
 
 export async function deleteTeam(actor: User, teamId: string): Promise<void> {
   if (!can(actor, "teams:delete")) {
-    throw new TeamServiceError("Only administrators can delete squads", "FORBIDDEN", 403);
+    throw new TeamServiceError("Only administrators can delete teams", "FORBIDDEN", 403);
   }
 
   const team = await prisma.team.findUnique({ where: { id: teamId } });
   if (!team) {
-    throw new TeamServiceError("Squad not found", "NOT_FOUND", 404);
+    throw new TeamServiceError("Team not found", "NOT_FOUND", 404);
   }
 
   // Deleting team sets member teamId to null due to onDelete: SetNull in schema
@@ -184,12 +184,12 @@ export async function addTeamMember(
 ): Promise<User> {
   const team = await prisma.team.findUnique({ where: { id: teamId } });
   if (!team) {
-    throw new TeamServiceError("Squad not found", "NOT_FOUND", 404);
+    throw new TeamServiceError("Team not found", "NOT_FOUND", 404);
   }
 
   if (!can(actor, "teams:manage_members", { targetTeamId: teamId })) {
     throw new TeamServiceError(
-      "You do not have permission to manage members of this squad",
+      "You do not have permission to manage members of this team",
       "FORBIDDEN",
       403
     );
@@ -213,7 +213,7 @@ export async function addTeamMember(
     })
   ) {
     throw new TeamServiceError(
-      "You do not have permission to add this user to the squad",
+      "You do not have permission to add this user to the team",
       "FORBIDDEN",
       403
     );
@@ -235,12 +235,12 @@ export async function removeTeamMember(
 ): Promise<User> {
   const team = await prisma.team.findUnique({ where: { id: teamId } });
   if (!team) {
-    throw new TeamServiceError("Squad not found", "NOT_FOUND", 404);
+    throw new TeamServiceError("Team not found", "NOT_FOUND", 404);
   }
 
   if (!can(actor, "teams:manage_members", { targetTeamId: teamId })) {
     throw new TeamServiceError(
-      "You do not have permission to manage members of this squad",
+      "You do not have permission to manage members of this team",
       "FORBIDDEN",
       403
     );
@@ -255,7 +255,7 @@ export async function removeTeamMember(
   }
 
   if (user.teamId !== teamId) {
-    throw new TeamServiceError("User is not a member of this squad", "VALIDATION_ERROR", 400);
+    throw new TeamServiceError("User is not a member of this team", "VALIDATION_ERROR", 400);
   }
 
   if (
@@ -268,7 +268,7 @@ export async function removeTeamMember(
     })
   ) {
     throw new TeamServiceError(
-      "You do not have permission to remove this user from the squad",
+      "You do not have permission to remove this user from the team",
       "FORBIDDEN",
       403
     );

@@ -70,7 +70,7 @@ export function ChangeRoleDialog({
 
       onRoleChanged?.(user.id, selectedRole);
       toast.success(`Role updated for ${user.name}`, {
-        description: `Privilege scope adjusted to ${ROLE_CONFIG[selectedRole].label}.`,
+        description: `Role changed to ${ROLE_CONFIG[selectedRole].label}.`,
       });
       onOpenChange(false);
     } catch {

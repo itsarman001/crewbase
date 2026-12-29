@@ -30,10 +30,10 @@ export default function ErrorPage({
               Error 500
             </span>
             <h1 className="text-xl font-semibold tracking-tight text-foreground">
-              Internal Service Fault
+              Something went wrong
             </h1>
             <p className="text-sm text-muted-foreground">
-              An unexpected system anomaly interrupted this request. Our telemetry logging has recorded the incident.
+              This page could not be loaded. Try again, or go to the dashboard.
             </p>
           </div>
 
@@ -45,14 +45,14 @@ export default function ErrorPage({
               className="gap-1.5"
             >
               <RotateCcw className="size-3.5" />
-              <span>Retry Action</span>
+              <span>Try again</span>
             </Button>
             <Button
               size="sm"
               render={<Link href="/dashboard" className="gap-1.5 bg-primary text-primary-foreground" />}
             >
               <Home className="size-3.5" />
-              <span>Workspace Dashboard</span>
+              <span>Go to dashboard</span>
             </Button>
           </div>
         </CardContent>

@@ -54,7 +54,7 @@ export function LoginForm() {
         return;
       }
 
-      toast.success("Welcome back!", {
+      toast.success("Signed in", {
         description: `Signed in as ${result.data?.user?.name ?? email}`,
       });
 
@@ -68,7 +68,7 @@ export function LoginForm() {
 
   const handleSSO = (provider: string) => {
     toast.info(`Single Sign-On (${provider})`, {
-      description: "SSO authentication is managed via enterprise identity provider.",
+      description: "SSO is not available yet. Sign in with your email and password.",
     });
   };
 
@@ -79,11 +79,8 @@ export function LoginForm() {
         {/* Card Header */}
         <div className="text-center mb-5">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Welcome back
+            Sign in
           </h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Sign in to your Crewbase account
-          </p>
         </div>
 
         {/* Demo Accounts Notice */}

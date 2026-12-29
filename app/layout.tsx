@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Crewbase — Team & RBAC Management",
-  description: "High-velocity team orchestration and role-based access control platform",
+  description: "Team and role management for one workspace",
 };
 
 export default function RootLayout({

@@ -43,8 +43,8 @@ export function TeamCard({ team, members = [], onManageRoster }: TeamCardProps) 
     e.stopPropagation();
     navigator.clipboard.writeText(team.code);
     setHasCopied(true);
-    toast.success("Team code copied!", {
-      description: `Share ${team.code} with recruits to automatically allocate them to ${team.name}.`,
+    toast.success("Team code copied", {
+      description: `Share ${team.code} so members can join ${team.name} when they register.`,
     });
     setTimeout(() => setHasCopied(false), 2000);
   };
@@ -79,7 +79,7 @@ export function TeamCard({ team, members = [], onManageRoster }: TeamCardProps) 
 
           {/* Description */}
           <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-            {team.description ?? "Active organizational squad managing strategic objectives."}
+            {team.description ?? "No description yet"}
           </p>
 
           {/* Code Badge */}
@@ -137,7 +137,7 @@ export function TeamCard({ team, members = [], onManageRoster }: TeamCardProps) 
             onClick={() => onManageRoster?.(team)}
             className="text-xs font-medium text-foreground hover:text-primary gap-1 p-0 h-auto"
           >
-            <span>View squad</span>
+            <span>View team</span>
             <ArrowRight className="size-3" />
           </Button>
         </div>

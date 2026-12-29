@@ -79,7 +79,7 @@ export async function DELETE(
 
     const { teamId } = await context.params;
     await deleteTeam(actor, teamId);
-    return apiSuccess({ message: "Squad deleted successfully" }, 200);
+    return apiSuccess({ message: "Team deleted" }, 200);
   } catch (error) {
     if (error instanceof TeamServiceError) {
       return apiError(error.code, error.message, error.status);

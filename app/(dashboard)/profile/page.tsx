@@ -64,7 +64,7 @@ export default function ProfilePage() {
       }
 
       await refreshUser();
-      toast.success("Profile updated successfully!");
+      toast.success("Profile updated");
     } catch {
       toast.error("Network error saving profile.");
     } finally {
@@ -90,8 +90,8 @@ export default function ProfilePage() {
   return (
     <div className="space-y-6 max-w-4xl">
       <PageHeader
-        title="Profile & Preferences"
-        description="Manage your identity credentials, active browser sessions, and workspace appearance."
+        title="Profile"
+        description="Your details, sessions and appearance."
       />
 
       {/* Identity Card */}
@@ -125,14 +125,14 @@ export default function ProfilePage() {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-foreground">Work Email (Read Only)</label>
+              <label className="text-xs font-semibold text-foreground">Email</label>
               <Input
                 value={user.email}
                 disabled
                 className="h-9 text-sm bg-muted/50 cursor-not-allowed"
               />
               <p className="text-xs text-muted-foreground">
-                Managed by Enterprise Single Sign-On (Okta / SAML).
+                Email cannot be changed here.
               </p>
             </div>
             <Button
@@ -142,7 +142,7 @@ export default function ProfilePage() {
               className="gap-1.5 h-8 bg-primary text-primary-foreground hover:bg-primary/90"
             >
               <Save className="size-3.5" />
-              <span>{isSaving ? "Saving..." : "Save Changes"}</span>
+              <span>{isSaving ? "Saving..." : "Save changes"}</span>
             </Button>
           </form>
         </CardContent>
